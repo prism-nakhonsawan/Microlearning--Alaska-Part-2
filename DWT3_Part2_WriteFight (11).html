@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Write &amp; Fight! · Microlearning Unit with GenAI · State 1 Beginner</title>
+<style>
+
+  :root{
+    --night:#0a2a43;--deep:#0a2a43;--mid:#1b6e9b;--bright:#5cc8e8;--pale:#e8f6fb;--mist:#f4fbfd;
+    --amber:#e8a23d;--amber-deep:#c47a1a;--warm:#fff7ec;--ink:#0c2230;--muted:#5b7689;--line:#cfe4ee;
+    --ok:#2f9e6b;--bad:#d8604a;--shadow:0 12px 40px -14px rgba(10,42,67,.4);--lv:#2f9e6b;--lv-bg:#e3f4ec;
+    --c-topic:#1b6e9b;--c-v1:#185fa5;--c-v2:#c47a1a;--c-op:#2f9e6b;--c-close:#b14b8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:'Georgia','Times New Roman',serif;background:linear-gradient(160deg,#eef8fb 0%,#e4f2f7 35%,#eef0fb 70%,#f5eefb 100%);color:var(--ink);min-height:100vh;line-height:1.6}
+  .app{max-width:780px;margin:0 auto;padding:0 16px 90px}
+  header{text-align:center;padding:20px 0 6px}
+  .lvband{display:inline-flex;align-items:center;gap:8px;background:var(--lv-bg);color:var(--lv);font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:7px}
+  .lvdots{display:flex;gap:3px}.lvdots i{width:7px;height:7px;border-radius:50%;background:var(--lv)}.lvdots i.off{background:#cdddd5}
+  h1{font-size:1.32rem;line-height:1.18;color:var(--deep)}h1 .glow{color:var(--amber-deep)}
+  .sub{font-size:.8rem;color:var(--muted);margin-top:5px;font-style:italic}
+  .rail{display:flex;gap:4px;margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;box-shadow:var(--shadow);overflow-x:auto}
+  .stop{flex:1;min-width:62px;text-align:center;padding:8px 2px;border-radius:10px;font-family:'Trebuchet MS',sans-serif;font-size:.55rem;font-weight:bold;color:var(--muted);cursor:pointer;border:none;background:transparent;transition:.2s;line-height:1.2}
+  .stop .n{display:flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;margin:0 auto 3px;background:var(--pale);color:var(--mid);font-size:.64rem}
+  .stop small{display:block;font-size:.46rem;font-weight:normal;opacity:.8;margin-top:2px}
+  .stop.active{background:linear-gradient(135deg,var(--mid),var(--deep));color:#fff}
+  .stop.active .n{background:var(--amber);color:#fff}.stop.done .n{background:var(--ok);color:#fff}
+  .panel{display:none;animation:rise .35s ease}.panel.show{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px}
+  .card h2{font-size:1.08rem;color:var(--deep);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .lvl{font-family:'Trebuchet MS',sans-serif;font-size:.55rem;font-weight:bold;letter-spacing:.08em;padding:3px 9px;border-radius:20px;text-transform:uppercase;background:var(--pale);color:var(--mid)}
+  .goal{font-size:.82rem;color:var(--muted);background:var(--mist);border-radius:10px;padding:9px 12px;margin:8px 0;border-left:3px solid var(--bright)}
+  .cmdbox{font-size:.82rem;color:var(--amber-deep);background:var(--warm);border-radius:10px;padding:9px 12px;margin:8px 0;border-left:3px solid var(--amber);font-weight:bold;line-height:1.55}
+  .cmdbox b{color:#8a4a06}
+  .secttl{font-family:'Trebuchet MS',sans-serif;font-size:.65rem;font-weight:bold;letter-spacing:.07em;text-transform:uppercase;color:var(--mid);margin:18px 0 8px;display:flex;align-items:center;gap:7px}
+  .secttl .dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+  .reading{background:linear-gradient(160deg,var(--warm),#fffdf8);border:1px solid #f0dcc0;border-left:4px solid var(--amber);border-radius:11px;padding:12px 14px;font-size:.84rem;margin-bottom:8px}
+  .reading .src{font-family:'Trebuchet MS',sans-serif;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-deep);display:block;margin-bottom:6px;font-weight:bold}
+  .reading strong{color:var(--amber-deep)}
+  .ielts{background:linear-gradient(160deg,#0a2a43,#1b6e9b);color:#dcefff;border-radius:13px;padding:16px 17px;margin-bottom:8px}
+  .ielts .ribbon{font-family:'Trebuchet MS',sans-serif;font-size:.58rem;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+  .ielts .prompt{font-size:.96rem;line-height:1.6}.ielts .instr{font-size:.78rem;color:#a9cfe8;margin-top:10px;font-style:italic;border-top:1px solid rgba(255,255,255,.15);padding-top:10px}
+  .rubric-btn{width:100%;margin-top:10px;background:linear-gradient(135deg,var(--amber),var(--amber-deep));color:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.8rem;padding:12px;border-radius:11px;border:none;cursor:pointer}
+  .rubric-btn:active{transform:scale(.99)}
+  .ex{margin-bottom:12px;padding:13px;background:var(--mist);border-radius:12px;border:1px solid var(--line)}
+  .ex .qline{font-size:.92rem;font-weight:bold;margin-bottom:8px}.ex .qth{font-size:.76rem;color:var(--muted);font-style:italic;font-weight:normal}
+  .opts{display:flex;flex-direction:column;gap:6px}
+  .opt{text-align:left;padding:11px 13px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-family:'Georgia',serif;font-size:.9rem;transition:.15s}
+  .opt:active{transform:scale(.99)}.opt.correct{background:#e3f4ec;border-color:var(--ok);color:var(--ok)}.opt.wrong{background:#fbe8e4;border-color:var(--bad);color:var(--bad)}.opt.locked{cursor:default}
+  .fb{margin-top:8px;font-size:.8rem;padding:8px 11px;border-radius:8px;display:none}.fb.show{display:block}
+  .fb.good{background:#e3f4ec;border-left:3px solid var(--ok)}.fb.bad{background:#fbe8e4;border-left:3px solid var(--bad)}
+  .pool{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+  .item{text-align:left;padding:9px 11px;border-radius:9px;border:2px solid var(--line);background:#fff;cursor:pointer;font-size:.8rem;max-width:100%;transition:.15s}
+  .item.sel{border-color:var(--bright);background:var(--pale)}.item .ith{display:block;font-size:.66rem;color:var(--muted);font-style:italic}
+  .bins{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .bin{min-height:120px;border-radius:12px;padding:10px;background:var(--mist);transition:.15s}
+  .bin.v1{border:2px dashed var(--c-v1)}.bin.v2{border:2px dashed var(--c-v2)}.bin.op{border:2px dashed var(--c-op)}
+  .bin.armed{background:var(--pale)}
+  .bin .bt{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.7rem}.bin.v1 .bt{color:var(--c-v1)}.bin.v2 .bt{color:var(--c-v2)}.bin.op .bt{color:var(--c-op)}
+  .bin .bth{font-size:.6rem;color:var(--muted);font-style:italic;margin-bottom:7px}
+  .placed{font-size:.72rem;padding:6px 8px;border-radius:7px;margin-bottom:5px;cursor:pointer}
+  .placed.ok{background:#e3f4ec;border:1px solid var(--ok);color:var(--ok)}.placed.no{background:#fbe8e4;border:1px solid var(--bad);color:var(--bad)}
+  .stance{margin-bottom:10px;padding:12px 14px;border-radius:11px}
+  .stance.v1{background:#e7f0fa;border-left:4px solid var(--c-v1)}
+  .stance.v2{background:#fbf0dd;border-left:4px solid var(--c-v2)}
+  .stance.op{background:#e3f4ec;border-left:4px solid var(--c-op)}
+  .stance .sh{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.74rem;margin-bottom:6px}
+  .stance.v1 .sh{color:var(--c-v1)}.stance.v2 .sh{color:var(--c-v2)}.stance.op .sh{color:var(--c-op)}
+  .stance ul{margin:0;padding-left:18px;font-size:.86rem}.stance li{margin-bottom:3px}
+  .tapnote{font-family:'Trebuchet MS',sans-serif;font-size:.64rem;color:var(--mid);text-align:center;margin-bottom:8px;letter-spacing:.04em}
+  .imodel{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;font-size:.92rem;line-height:1.95}
+  .imodel .s{cursor:pointer;padding:2px 3px;border-radius:5px;transition:.15s}.imodel .s:hover{background:var(--mist)}
+  .imodel .s.on{color:#fff;font-weight:bold}
+  .s.topic.on{background:var(--c-topic)}.s.v1.on{background:var(--c-v1)}.s.v2.on{background:var(--c-v2)}.s.op.on{background:var(--c-op)}.s.close.on{background:var(--c-close)}
+  .partlabel{margin-top:10px;padding:10px 13px;border-radius:9px;font-size:.83rem;display:none;color:#fff}.partlabel.show{display:block}
+  .partlabel .pt{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:3px}
+  .partlabel .mrole,.partlabel .mexample,.partlabel .mtech{margin-top:8px;line-height:1.55}
+  .partlabel .mexample{background:rgba(255,255,255,.16);border-radius:8px;padding:8px 10px}
+  .partlabel .mexample i{opacity:.85;font-size:.78rem}
+  .legend5{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .lg{font-family:'Trebuchet MS',sans-serif;font-size:.6rem;font-weight:bold;padding:3px 9px;border-radius:20px;color:#fff}
+  .scalebtn{width:100%;margin-top:10px;background:#fff;border:1.5px solid var(--mid);color:var(--mid);font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.78rem;padding:11px;border-radius:11px;cursor:pointer}
+  /* Panel 5 heavy scaffold */
+  .wbox{border:1.5px solid var(--line);border-radius:13px;padding:0;margin-bottom:14px;overflow:hidden}
+  .wgoalbox{background:linear-gradient(160deg,#eaf6fb,#dff0f9);border:1.5px solid var(--bright);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .wgoalbox .wgtitle{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.78rem;color:var(--deep);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+  .wgoalbox .wgtext{font-size:.88rem;color:var(--ink);line-height:1.6}
+  .wconnbox{background:#eef7fb;border:1px solid #c9e6f2;border-radius:8px;padding:9px 11px;margin-bottom:9px}
+  .wwritebox{border:2.5px solid var(--deep);border-radius:12px;padding:11px;margin-top:11px;background:#fbfeff}
+  .wwritebox .wwlabel{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.74rem;color:var(--deep);margin-bottom:7px;display:flex;align-items:center;gap:6px}
+  .wbox .whead{padding:10px 13px;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.8rem;color:#fff;display:flex;align-items:center;gap:8px}
+  .wbox .wbody{padding:13px}
+  .wb-topic .whead{background:var(--c-topic)}.wb-v1 .whead{background:var(--c-v1)}.wb-v2 .whead{background:var(--c-v2)}.wb-op .whead{background:var(--c-op)}.wb-close .whead{background:var(--c-close)}
+  .wjob{font-size:.8rem;color:var(--muted);margin-bottom:9px}
+  .wlabel{font-family:'Trebuchet MS',sans-serif;font-size:.62rem;font-weight:bold;letter-spacing:.05em;text-transform:uppercase;color:var(--mid);margin:9px 0 5px;display:flex;align-items:center;gap:5px}
+  .wstart{display:flex;flex-wrap:wrap;gap:5px}
+  .wstarter{background:#f1faf4;border:1px dashed #b8dfc4;border-radius:9px;padding:11px 12px;margin-bottom:9px;font-family:'Georgia',serif;font-size:.9rem;line-height:1.9;color:var(--ink)}
+  .wchip{font-family:'Trebuchet MS',sans-serif;font-size:.74rem;background:var(--pale);border:1px solid var(--line);color:var(--deep);border-radius:8px;padding:6px 10px;cursor:pointer;text-align:left}
+  .wchip:active{background:var(--bright);color:#fff}
+  .wchip.data{background:var(--warm);border-color:#f0dcc0;color:var(--amber-deep)}
+  .wchip.data:active{background:var(--amber);color:#fff}
+  .wexample{font-size:.8rem;color:var(--mid);background:var(--mist);border-radius:8px;padding:9px 11px;margin-top:8px;line-height:1.5}
+  .wexample b{color:var(--deep)}
+  .wtrick{font-size:.82rem;background:#eef9f0;border:1px solid #cce9d2;border-radius:8px;padding:9px 11px;margin-bottom:8px;color:#1f7d52;line-height:1.5}
+  .wtrick b{color:#15623e}
+  .wthink{font-size:.82rem;background:#fff7ec;border:1px solid #f0dcc0;border-radius:8px;padding:9px 11px;margin-bottom:8px;color:var(--amber-deep);line-height:1.5}
+  .wformula{font-size:.82rem;background:#fdf3e6;border:1px solid #f0dcb8;border-radius:8px;padding:9px 11px;margin-bottom:10px;color:var(--amber-deep);line-height:1.5}
+  .wformula b{color:var(--deep)}
+  .wbubbles{background:#fbf6ff;border:1px solid #e6d8f5;border-radius:10px;padding:10px 11px;margin-bottom:10px}
+  .wblead{font-size:.76rem;color:#7c5cc4;font-weight:bold;font-family:'Trebuchet MS',sans-serif;margin-bottom:7px;line-height:1.4}
+  .wbubble{display:flex;align-items:flex-start;gap:8px;background:#fff;border:1px solid #e6d8f5;border-radius:9px;padding:7px 10px;margin-bottom:5px;font-size:.82rem;color:var(--ink);line-height:1.45}
+  .wbubble:last-child{margin-bottom:0}
+  .wbnum{flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:#7c5cc4;color:#fff;font-family:'Trebuchet MS',sans-serif;font-size:.66rem;font-weight:bold;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .wbox textarea{width:100%;min-height:58px;margin-top:9px;padding:11px;border:1.5px solid var(--line);border-radius:10px;font-family:'Georgia',serif;font-size:.9rem;line-height:1.55;color:var(--ink);resize:vertical;background:#fdffff}
+  .wbox textarea:focus{outline:none;border-color:var(--bright);box-shadow:0 0 0 4px rgba(92,200,232,.18)}
+  .wstatus{font-family:'Trebuchet MS',sans-serif;font-size:.66rem;margin-top:5px;color:var(--muted)}
+  .wstatus.ok{color:var(--ok)}
+  textarea.full{width:100%;min-height:120px;margin-top:7px;padding:12px;border:1.5px solid var(--line);border-radius:11px;font-family:'Georgia',serif;font-size:.92rem;line-height:1.6;color:var(--ink);resize:vertical;background:#fdffff}
+  textarea.full:focus{outline:none;border-color:var(--bright);box-shadow:0 0 0 4px rgba(92,200,232,.18)}
+  .counter{font-family:'Trebuchet MS',sans-serif;font-size:.68rem;color:var(--muted);text-align:right;margin-top:4px}
+  .assemble{width:100%;margin-top:8px;background:linear-gradient(135deg,var(--mid),var(--deep));color:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.8rem;padding:12px;border-radius:11px;border:none;cursor:pointer}
+  .aibox{margin-top:12px;padding:13px;border-radius:13px;background:linear-gradient(160deg,#fff,#f4fbfd);border:1.5px solid var(--bright)}
+  .aibox .lead{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.74rem;color:var(--mid);margin-bottom:4px}
+  .aibox .role{font-size:.72rem;color:var(--muted);margin-bottom:8px}
+  .promptbox{background:var(--night);color:#cde8f4;border-radius:9px;padding:10px 12px;font-family:'Courier New',monospace;font-size:.72rem;line-height:1.5;white-space:pre-wrap;margin:6px 0 9px}
+  .ghostbtn{background:#fff;border:1.5px solid var(--line);color:var(--mid);font-family:'Trebuchet MS',sans-serif;font-size:.74rem;font-weight:bold;padding:9px 14px;border-radius:10px;cursor:pointer}
+  .ghostbtn.done{background:#e3f4ec;border-color:var(--ok);color:var(--ok)}
+  .note{font-size:.74rem;color:var(--muted);margin-top:8px;font-style:italic}
+  .reflect{background:var(--mist);border-radius:11px;padding:11px 13px;font-size:.83rem;margin-top:10px}
+  .reflect label{display:flex;gap:9px;align-items:flex-start;margin-bottom:6px}.reflect label:last-child{margin-bottom:0}
+  .reflect input{margin-top:4px;width:16px;height:16px;accent-color:var(--ok);flex:0 0 auto}
+  .essay{background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.86rem;line-height:1.8;white-space:pre-wrap;min-height:80px}
+  .essay .empty{color:var(--muted);font-style:italic}
+  .essay .pt{font-family:'Trebuchet MS',sans-serif;font-size:.58rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;display:block;margin:10px 0 2px}
+  .essay .pt:first-child{margin-top:0}
+  .reflbox{margin-top:8px}
+  /* Robot chatbot (Log self-check + reflect) */
+  .botchatbox{background:#fff;border:2px solid var(--bright);border-radius:14px;padding:14px;margin-bottom:14px}
+  .botrestartbtn{float:right;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:.68rem;color:var(--muted);cursor:pointer;font-family:'Trebuchet MS',sans-serif}
+  .botlog{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px;padding-right:4px}
+  .botmsg{display:flex;gap:8px;align-items:flex-start;max-width:88%}
+  .botmsg .bavatar{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--mid),var(--deep));display:flex;align-items:center;justify-content:center;font-size:.9rem}
+  .botmsg .bbubble{background:var(--mist);border-radius:12px 12px 12px 3px;padding:9px 12px;font-size:.85rem;line-height:1.5;color:var(--ink)}
+  .botmsg.user{align-self:flex-end;flex-direction:row-reverse}
+  .botmsg.user .bavatar{background:linear-gradient(135deg,var(--ok),#15803d)}
+  .botmsg.user .bbubble{background:#e3f4ec;border-radius:12px 12px 3px 12px}
+  .botinputarea{display:flex;flex-direction:column;gap:8px}
+  .botchoices{display:flex;gap:8px}
+  .botchoicebtn{flex:1;padding:11px 8px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:.83rem;font-weight:bold;color:var(--ink);cursor:pointer}
+  .botchoicebtn.yes{border-color:var(--ok);color:#1f7d52}
+  .botchoicebtn.no{border-color:var(--muted)}
+  .bottextrow{display:flex;gap:8px}
+  .bottextrow textarea{flex:1;min-height:44px}
+  .botsendbtn{background:linear-gradient(135deg,var(--mid),var(--deep));color:#fff;border:none;border-radius:10px;padding:0 18px;font-family:'Trebuchet MS',sans-serif;font-weight:bold;cursor:pointer}
+  .reflbox textarea{width:100%;min-height:50px;padding:10px;border:1.5px solid var(--line);border-radius:10px;font-family:'Georgia',serif;font-size:.88rem;background:#fdffff;resize:vertical}
+  .tfb textarea{width:100%;min-height:50px;padding:10px;border:1.5px solid var(--line);border-radius:10px;font-family:'Georgia',serif;font-size:.88rem;background:#fff;resize:vertical}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+  .btn{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.82rem;padding:12px 18px;border-radius:11px;border:none;cursor:pointer;transition:.2s}
+  .btn-next{background:linear-gradient(135deg,var(--mid),var(--deep));color:#fff}.btn-next:active{transform:scale(.98)}
+  .btn-back{background:#fff;color:var(--mid);border:1.5px solid var(--line)}
+  .overlay{position:fixed;inset:0;background:rgba(10,42,67,.55);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;z-index:50}
+  .overlay.show{display:flex}
+  .sheet{background:#fff;width:100%;max-width:780px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px 30px;animation:slideup .3s cubic-bezier(.2,.8,.2,1)}
+  @keyframes slideup{from{transform:translateY(100%)}to{transform:none}}
+  .sheet .grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+  .sheet h3{font-size:1.1rem;color:var(--deep);margin-bottom:3px}.sheet .h3sub{font-size:.76rem;color:var(--muted);font-style:italic;margin-bottom:14px}
+  .dim{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px}
+  .dim .dh{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .dim .code{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.68rem;color:#fff;padding:4px 9px;border-radius:7px;letter-spacing:.04em}
+  .dim .dname{font-weight:bold;font-size:.9rem}.dim .dth{font-size:.72rem;color:var(--muted);font-style:italic}
+  .band{display:flex;gap:7px;font-size:.79rem;padding:5px 0;border-top:1px dashed var(--line)}
+  .band b{font-family:'Trebuchet MS',sans-serif;color:var(--mid);flex:0 0 58px;font-size:.7rem}
+  .closebtn{width:100%;margin-top:6px;background:var(--night);color:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:bold;padding:12px;border-radius:11px;border:none;cursor:pointer;font-size:.82rem}
+  .scalesheet .seg{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px}
+  .scalesheet .seg .st{font-weight:bold;font-size:.92rem;margin-bottom:6px}
+  .scalesheet .rowline{font-size:.82rem;padding:5px 0;border-top:1px dashed var(--line)}
+  .scalesheet .rowline .lab{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.66rem;color:var(--mid)}
+  .pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.pill{font-size:.74rem;padding:3px 9px;border-radius:8px;font-weight:bold}
+  /* SVG diagram colours (standalone definitions) */
+  .th{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:13px;fill:#0c2230}
+  .ts{font-family:'Trebuchet MS',sans-serif;font-size:11px;fill:#5b7689}
+  .c-purple rect{fill:#ece9fb;stroke:#534ab7}.c-purple .th{fill:#3f3a8f}
+  .c-blue rect{fill:#e2eefb;stroke:#185fa5}.c-blue .th{fill:#13497e}
+  .c-amber rect{fill:#fbeed3;stroke:#c47a1a}.c-amber .th{fill:#9a5e10}
+  .c-teal rect{fill:#dbf3e8;stroke:#0f6e56}.c-teal .th{fill:#0b5343}
+  .c-pink rect{fill:#fbe4ee;stroke:#993556}.c-pink .th{fill:#7a2a44}
+  .c-gray rect{fill:#eef3f6;stroke:#5b7689}.c-gray .th{fill:#3a4f5e}
+  .shapebox{transition:opacity .15s}
+  .student-row{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin:4px 0 -4px}
+  .student-cap{font-family:'Trebuchet MS',sans-serif;font-size:.7rem;color:var(--muted);font-style:italic;text-align:center;margin-top:2px}
+  /* progress bar */
+  .progwrap{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 14px;margin:10px 0 4px;box-shadow:var(--shadow)}
+  .progtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+  .progtop .pt2{font-family:'Trebuchet MS',sans-serif;font-size:.68rem;font-weight:bold;color:var(--mid);letter-spacing:.04em}
+  .progtop .badges{display:flex;gap:3px}
+  .progtop .bd{font-size:.9rem;filter:grayscale(1) opacity(.3)}
+  .progtop .bd.got{filter:none}
+  .progbar{height:9px;background:var(--pale);border-radius:6px;overflow:hidden}
+  .progbar i{display:block;height:100%;background:linear-gradient(90deg,var(--mid),var(--ok));width:0;transition:width .4s ease}
+  /* hub */
+  .hub{display:grid;gap:10px}
+  .hubcard{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);cursor:pointer;transition:.18s;text-align:left;width:100%;font-family:inherit}
+  .hubcard:active{transform:scale(.99)}
+  .hubcard:hover{border-color:var(--bright)}
+  .hubcard .hn{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--mid),var(--deep));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-family:'Trebuchet MS',sans-serif;font-weight:bold}
+  .hubcard.done .hn{background:linear-gradient(135deg,var(--ok),#1f7d52)}
+  .hubcard.locked{opacity:.6;cursor:not-allowed}
+  .hubcard.locked .hn{background:#b8c8d2}
+  .hubcard.locked:hover{border-color:var(--line)}
+  .hubcard .htxt{flex:1}
+  .hubcard .ht{font-weight:bold;font-size:.95rem;color:var(--deep)}
+  .hubcard .hd{font-size:.76rem;color:var(--muted);margin-top:2px}
+  .hubcard .hmeta{flex:0 0 auto;text-align:right;font-family:'Trebuchet MS',sans-serif}
+  .hubcard .htime{font-size:.66rem;color:var(--muted)}
+  .hubcard .hcheck{font-size:1.1rem;color:var(--ok);margin-top:2px}
+  .hubhead{text-align:center;margin-bottom:6px}
+  .hubhead .htitle{font-size:1.05rem;color:var(--deep);font-weight:bold}
+  .hubhead .hsub{font-size:.78rem;color:var(--muted);font-style:italic;margin-top:3px}
+  .hubtotal{text-align:center;font-family:'Trebuchet MS',sans-serif;font-size:.72rem;color:var(--mid);margin-top:4px}
+  .audiobtn{display:inline-flex;align-items:center;gap:5px;background:var(--pale);border:1px solid var(--line);color:var(--mid);font-family:'Trebuchet MS',sans-serif;font-size:.68rem;font-weight:bold;padding:4px 10px;border-radius:8px;cursor:pointer;margin-left:6px;vertical-align:middle}
+  .audiobtn:active{background:var(--bright);color:#fff}
+  .videoslot{background:var(--mist);border:1.5px dashed var(--line);border-radius:11px;padding:14px;text-align:center;font-size:.8rem;color:var(--muted);margin:8px 0}
+  .videoslot .vi{font-size:1.6rem;display:block;margin-bottom:4px}
+  .badge-pop{position:fixed;left:50%;top:30%;transform:translateX(-50%) scale(.8);background:#fff;border:2px solid var(--ok);border-radius:18px;padding:18px 26px;box-shadow:0 20px 50px -10px rgba(10,42,67,.5);z-index:60;text-align:center;opacity:0;pointer-events:none;transition:.3s}
+  .badge-pop.show{opacity:1;transform:translateX(-50%) scale(1)}
+  .badge-pop .bem{font-size:2.4rem}
+  .badge-pop .btx{font-family:'Trebuchet MS',sans-serif;font-weight:bold;color:var(--ok);font-size:.9rem;margin-top:4px}
+  .badge-pop .bth{font-size:.74rem;color:var(--muted);margin-top:2px}
+  /* teacher scoring */
+  .tscore{background:linear-gradient(160deg,#fff,#f4fbfd);border:1.5px solid var(--mid);border-radius:13px;padding:14px;margin-top:6px}
+  .tscore .tlock{font-family:'Trebuchet MS',sans-serif;font-size:.64rem;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-deep);background:var(--warm);border:1px solid #f0dcc0;border-radius:8px;padding:6px 10px;margin-bottom:12px;text-align:center}
+  .dimrow{margin-bottom:11px}
+  .dimrow .dlab{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+  .dimrow .dcode{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.66rem;color:#fff;padding:3px 8px;border-radius:6px}
+  .dimrow .dnm{font-size:.82rem;font-weight:bold}.dimrow .dnm small{font-weight:normal;color:var(--muted);font-style:italic}
+  .scorerow{display:flex;gap:5px}
+  .scorebtn{flex:1;padding:8px 0;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.82rem;color:var(--muted);cursor:pointer;transition:.12s}
+  .scorebtn:active{transform:scale(.95)}
+  .scorebtn.on{color:#fff;border-color:transparent}
+  .calcbtn{width:100%;margin-top:6px;background:linear-gradient(135deg,var(--mid),var(--deep));color:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.82rem;padding:12px;border-radius:11px;border:none;cursor:pointer}
+  .result{margin-top:12px;display:none}
+  .result.show{display:block;animation:rise .3s ease}
+  .qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+  .qcell{border-radius:9px;padding:8px 6px;text-align:center;font-size:.72rem;border:1.5px solid var(--line)}
+  .qcell.pass{background:#e3f4ec;border-color:var(--ok)}.qcell.fail{background:#fbe8e4;border-color:var(--bad)}
+  .qcell .qn{font-family:'Trebuchet MS',sans-serif;font-weight:bold;display:block;font-size:.74rem}
+  .qcell .qv{font-size:.92rem;font-weight:bold;margin-top:2px}.qcell.pass .qv{color:var(--ok)}.qcell.fail .qv{color:var(--bad)}
+  .qcell .qd{font-size:.58rem;color:var(--muted);display:block;margin-top:1px}
+  .statebox{border-radius:12px;padding:14px;margin-top:8px;color:#fff;text-align:center}
+  .statebox .stt{font-family:'Trebuchet MS',sans-serif;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  .statebox .stn{font-size:1.2rem;font-weight:bold;margin:3px 0}
+  .statebox .sts{font-size:.8rem;opacity:.95}
+  .statebox .sttotal{font-size:.78rem;opacity:.9;margin-top:5px}
+  .bottleneck{background:var(--warm);border:1px solid #f0dcc0;border-radius:9px;padding:9px 12px;font-size:.78rem;color:var(--amber-deep);margin-top:8px}
+  /* warm-up pre-writing */
+  .wupart{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px -8px rgba(10,42,67,.25)}
+  .wuhead{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.84rem;color:#fff;padding:7px 12px;border-radius:9px;margin-bottom:11px;display:inline-block}
+  .wu-topic .wuhead{background:var(--c-topic)}.wu-v1 .wuhead{background:var(--c-v1)}.wu-v2 .wuhead{background:var(--c-v2)}.wu-op .wuhead{background:var(--c-op)}.wu-close .wuhead{background:var(--c-close)}
+  .wusent{font-size:.95rem;line-height:2.1;margin-bottom:9px;color:var(--ink)}
+  .wusent:last-child{margin-bottom:0}
+  .wusent b{color:var(--deep);font-weight:bold}
+  .wusel{font-family:'Georgia',serif;font-size:.86rem;padding:5px 8px;border:1.5px solid var(--line);border-radius:8px;background:#fdffff;color:var(--ink);margin:0 2px;max-width:100%;cursor:pointer;vertical-align:middle}
+  .wusel:focus{outline:none;border-color:var(--bright)}
+  .wusel.ok{background:#e3f4ec;border-color:var(--ok);color:var(--ok);font-weight:bold}
+  .wusel.no{background:#fbe8e4;border-color:var(--bad);color:var(--bad);font-weight:bold}
+  .wumark{font-size:.95rem;margin-left:3px}
+  .wusuccess{background:linear-gradient(135deg,#e3f4ec,#d3eee0);border:1.5px solid var(--ok);border-radius:12px;padding:15px;text-align:center;margin-top:12px;animation:rise .4s ease}
+  .wusuccess .em{font-size:1.8rem}
+  .wusuccess .tx{font-family:'Trebuchet MS',sans-serif;font-weight:bold;color:#1f7d52;font-size:.95rem;margin-top:4px}
+  .wusuccess .th{font-size:.82rem;color:#2f7d5b;margin-top:3px}
+  .wufail{background:var(--warm);border:1px solid #f0dcc0;border-radius:11px;padding:12px;text-align:center;margin-top:12px;font-size:.85rem;color:var(--amber-deep)}
+  /* AI Coach consultation */
+  .coachbox{background:linear-gradient(160deg,#fff,#f4fbfd);border:1.5px solid var(--bright);border-radius:13px;padding:14px}
+  .coachintro{font-size:.84rem;color:var(--ink);line-height:1.55;margin-bottom:11px}
+  .coachintro b{color:var(--mid)}
+  .coachsteps{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;background:var(--mist);border-radius:10px;padding:9px;margin-bottom:12px}
+  .cstep{font-family:'Trebuchet MS',sans-serif;font-size:.72rem;color:var(--deep);background:#fff;border:1px solid var(--line);border-radius:7px;padding:5px 9px}
+  .cstep b{color:var(--mid)}
+  .carrow{color:var(--bright);font-weight:bold}
+  .coachbtns{display:flex;gap:9px;margin-bottom:10px}
+  .coachbtn{flex:1;border:none;border-radius:11px;padding:13px 10px;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.82rem;color:#fff;cursor:pointer;line-height:1.4;transition:.15s}
+  .coachbtn small{font-weight:normal;font-size:.68rem;opacity:.92}
+  .coachbtn.first{background:linear-gradient(135deg,var(--mid),var(--deep))}
+  .coachbtn.second{background:linear-gradient(135deg,var(--amber),var(--amber-deep))}
+  .coachbtn.final{background:linear-gradient(135deg,#1f9d55,#15803d);margin-top:8px;width:100%}
+  .coachbtn:active{transform:scale(.98)}
+  .coachbtn.copied{background:linear-gradient(135deg,var(--ok),#1f7d52)}
+  .coachnote{font-size:.76rem;color:var(--amber-deep);background:var(--warm);border:1px solid #f0dcc0;border-radius:9px;padding:9px 11px;text-align:center}
+  .coachnote b{color:var(--amber-deep)}
+  /* AI feedback record — final round, emphasized */
+  .frecord-final{background:linear-gradient(160deg,#fff8ee,#fdf0d8);border:2px solid var(--amber);border-radius:13px;padding:14px}
+  .frecord-lead{margin:0 0 9px;font-size:.95rem;font-weight:bold;color:var(--amber-deep);line-height:1.5}
+  .frecord-lead b{color:#9a5b00;text-decoration:underline}
+  textarea.airec-final{min-height:120px;font-size:1rem;color:#5a3a00;background:#fffdf8;border:1.5px solid var(--amber)}
+  textarea.airec-final::placeholder{color:#b58a4a}
+  .psbig{font-size:1.05rem;color:var(--amber-deep)}
+  /* Think Before You Trust — AI Boss Battle 🤖 */
+  .thinkbox{background:radial-gradient(circle at 50% 0%,#2a1a3e,#1a1230 70%);border:2.5px solid #7c5cc4;border-radius:16px;padding:16px;margin-top:6px;box-shadow:0 8px 28px -10px rgba(124,92,196,.6);position:relative;overflow:hidden}
+  .thinkbanner{position:absolute;top:10px;right:-34px;background:linear-gradient(90deg,#e8556b,#c4344a);color:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.62rem;letter-spacing:.1em;padding:4px 40px;transform:rotate(38deg)}
+  .thinkhead{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:1rem;color:#ffd24a;margin-bottom:4px;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .thsub{display:block;font-size:.68rem;color:#b9a6e6;letter-spacing:.08em;margin-top:2px;font-weight:normal}
+  .battlearena{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:14px 0 10px;min-height:150px}
+  .fighter{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px}
+  .fighter.ai #aiRobot{filter:drop-shadow(0 4px 10px rgba(47,166,118,.5));animation:botfloat 2.6s ease-in-out infinite}
+  @keyframes botfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .aibulb{animation:blink 1.1s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+  .fighter.brain svg{filter:drop-shadow(0 4px 10px rgba(212,106,138,.45));animation:botfloat 2.6s ease-in-out infinite .4s}
+  .speech{font-size:.72rem;line-height:1.4;border-radius:10px;padding:7px 9px;max-width:135px;text-align:center;position:relative}
+  .speech.ai{background:#e9ffe9;color:#1a5a3a;border:1.5px solid #7fd8a8}
+  .speech.brain{background:#ffe6ef;color:#9a3358;border:1.5px solid #f0a8c4;opacity:.55;transition:.3s}
+  .vs{font-size:1.5rem;animation:vspulse 1.3s infinite;flex:0 0 auto}
+  @keyframes vspulse{0%,100%{transform:scale(1) rotate(-8deg)}50%{transform:scale(1.25) rotate(8deg)}}
+  /* winning state */
+  .thinkbox.won .battlearena .fighter.ai{filter:grayscale(.7);opacity:.55;transform:scale(.92)}
+  .thinkbox.won #aiMouth{d:path("M40 72 Q60 60 80 72")}
+  .thinkbox.won .speech.ai{background:#ffe2e2;color:#a33;border-color:#e89}
+  .thinkbox.won .speech.brain{opacity:1;font-weight:bold;box-shadow:0 0 0 3px rgba(255,210,74,.4)}
+  .thinkbox.won .fighter.brain svg{animation:winspin .6s ease}
+  @keyframes winspin{0%{transform:scale(1)}50%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1.05)}}
+  .thinkbox.won .vs{content:"";}
+  /* HP bar */
+  .hpwrap{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .hplabel{font-family:'Trebuchet MS',sans-serif;font-size:.64rem;color:#b9a6e6;flex:0 0 auto;font-weight:bold}
+  .hpbar{flex:1;height:14px;background:#0e0820;border-radius:8px;overflow:hidden;border:1px solid #4a3a6e}
+  .hpfill{height:100%;width:0%;background:linear-gradient(90deg,#ffd24a,#7fd8a8,#5cc8e8);border-radius:8px;transition:width .4s cubic-bezier(.34,1.56,.64,1)}
+  .hptext{font-family:'Trebuchet MS',sans-serif;font-size:.72rem;font-weight:bold;color:#ffd24a;flex:0 0 auto;min-width:34px;text-align:right}
+  .thinkintro{font-size:.84rem;color:#e0d6f5;line-height:1.6;margin-bottom:13px}
+  .thinkintro b{color:#ffd24a}
+  .thinkchecks{display:flex;flex-direction:column;gap:8px;margin-bottom:13px}
+  .thinkchecks label{display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.07);border:1.5px solid #4a3a6e;border-radius:11px;padding:11px 12px;font-size:.83rem;line-height:1.5;color:#e8e0f8;cursor:pointer;transition:.15s}
+  .thinkchecks label:has(input:checked){background:rgba(127,216,168,.18);border-color:#7fd8a8;transform:translateX(3px)}
+  .thinkchecks input{margin-top:1px;flex:0 0 auto;width:18px;height:18px;accent-color:#7fd8a8;cursor:pointer}
+  .chkico{flex:0 0 auto;font-size:1.05rem}
+  .thinkchecks b{color:#ffd24a}
+  .thinkchecks label:has(input:checked) b{color:#7fd8a8}
+  .thinkqlabel{font-size:.83rem;color:#e0d6f5;line-height:1.55;margin:0 0 7px}
+  .thinkqlabel b{color:#ffd24a}
+  .thinkbox textarea{width:100%;min-height:64px;padding:11px;border:1.5px solid #5a4a7e;border-radius:11px;font-family:'Georgia',serif;font-size:.88rem;background:rgba(255,255,255,.95);resize:vertical}
+  .thinkbox textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(124,92,196,.4)}
+  .thinkstatus{margin-top:11px;font-family:'Trebuchet MS',sans-serif;font-size:.86rem;font-weight:bold;text-align:center;min-height:4px;color:#b9a6e6}
+  .thinkstatus.done{color:#7fd8a8}
+  .winflash{animation:winflash .5s ease}
+  @keyframes winflash{0%{background:rgba(255,210,74,.3)}100%{background:transparent}}
+  /* sub-tabs (sort & stance) */
+  .subtabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+  .subtab{flex:1;min-width:90px;padding:9px 6px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.74rem;color:var(--muted);cursor:pointer;transition:.12s}
+  .subtab.on{background:linear-gradient(135deg,var(--mid),var(--deep));color:#fff;border-color:transparent}
+  .subtab.cleared{border-color:var(--ok);color:var(--ok)}
+  .subtab.on.cleared{background:linear-gradient(135deg,var(--ok),#1f7d52);color:#fff}
+  .exstatus{margin-top:10px;font-family:'Trebuchet MS',sans-serif;font-size:.82rem;font-weight:bold;text-align:center;min-height:4px}
+  .exstatus.done{color:var(--ok)}.exstatus.warn{color:var(--amber-deep)}
+  /* match cause-effect */
+  .matchwrap{display:flex;gap:10px}
+  .matchcol{flex:1}
+  .mchead{font-family:'Trebuchet MS',sans-serif;font-size:.7rem;font-weight:bold;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px;text-align:center}
+  .matchcard{width:100%;text-align:left;padding:11px;margin-bottom:8px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:.82rem;color:var(--ink);cursor:pointer;line-height:1.4;transition:.12s}
+  .matchcard .ith{display:block;font-size:.7rem;color:var(--muted);font-style:italic;margin-top:2px}
+  .matchcard.cause.sel{border-color:var(--mid);background:var(--mist);box-shadow:0 0 0 3px rgba(92,200,232,.18)}
+  .matchcard.done{background:#e3f4ec;border-color:var(--ok);color:var(--ok);cursor:default}
+  .matchcard.wrong{border-color:var(--bad);background:#fbe8e4;animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  /* order paragraph */
+  .orderslots{margin-bottom:12px}
+  .orderslot{display:flex;align-items:center;gap:8px;min-height:38px;padding:9px 11px;margin-bottom:6px;border-radius:9px;border:1.5px dashed var(--line);background:#fafdff;font-size:.8rem;color:var(--ink);line-height:1.4}
+  .orderslot.filled{border-style:solid;cursor:pointer}
+  .orderslot.filled.ok{background:#e3f4ec;border-color:var(--ok)}
+  .orderslot.filled.no{background:#fbe8e4;border-color:var(--bad)}
+  .oslotn{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--deep);color:#fff;font-family:'Trebuchet MS',sans-serif;font-size:.7rem;font-weight:bold;display:flex;align-items:center;justify-content:center}
+  .oslotempty{color:var(--muted);font-style:italic}
+  .orderpool{display:flex;flex-direction:column;gap:7px}
+  .orderchip{text-align:left;padding:10px 12px;border-radius:9px;border:1.5px solid var(--mid);background:#fff;font-size:.8rem;color:var(--ink);cursor:pointer;line-height:1.4}
+  .orderchip .ith{color:var(--mid);font-size:.7rem;font-style:italic;margin-left:5px}
+  .orderchip:active{transform:scale(.99)}
+  .minireset{margin-top:9px;background:none;border:1px solid var(--line);border-radius:8px;padding:7px 13px;font-size:.74rem;color:var(--muted);cursor:pointer;font-family:'Trebuchet MS',sans-serif}
+  /* stance knowledge boxes */
+  .kbintro{background:var(--mist);border:1px solid var(--mid);border-radius:10px;padding:11px 13px;font-size:.84rem;color:var(--ink);line-height:1.5;margin-bottom:12px}
+  .kbintro b{color:var(--deep)}
+  .kbnext{text-align:center;font-size:.8rem;color:var(--mid);font-style:italic;margin-top:12px}
+  .kbnext b{color:var(--deep);font-style:normal}
+  .congrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .concard{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px}
+  .concard .conh{font-family:'Trebuchet MS',sans-serif;font-size:.72rem;font-weight:bold;color:var(--mid);margin-bottom:5px}
+  .concard .conw{font-size:.82rem;color:var(--ink);line-height:1.5}
+  /* TASK chatbot น้องโพลาร์ */
+  #chatbot{margin-top:4px}
+  .chatwin{background:linear-gradient(170deg,#eaf6fb,#f4fbfd);border:1.5px solid var(--bright);border-radius:14px;padding:13px;max-height:340px;overflow-y:auto}
+  .cbubble{display:flex;gap:8px;margin-bottom:10px;animation:rise .3s ease}
+  .cbubble.bot{align-items:flex-start}
+  .cbubble.bot .cav{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid var(--bright);display:flex;align-items:center;justify-content:center;font-size:1rem}
+  .cbubble.bot .ctext{background:#fff;border:1px solid var(--line);border-radius:12px;border-top-left-radius:3px;padding:10px 13px;font-size:.86rem;line-height:1.55;color:var(--ink);max-width:84%}
+  .cbubble.user{justify-content:flex-end}
+  .cbubble.user{background:linear-gradient(135deg,var(--mid),var(--deep));color:#fff;align-self:flex-end;margin-left:auto;border-radius:12px;border-top-right-radius:3px;padding:9px 13px;font-size:.85rem;max-width:80%;line-height:1.45}
+  .chatfoot{margin-top:11px;display:flex;flex-direction:column;gap:8px}
+  .cbtn{text-align:left;padding:12px 14px;border-radius:11px;border:1.5px solid var(--mid);background:#fff;color:var(--deep);font-size:.86rem;font-weight:bold;cursor:pointer;transition:.12s;line-height:1.4}
+  .cbtn:hover{background:var(--mist)}.cbtn:active{transform:scale(.99)}
+  .cbtn.send{background:linear-gradient(135deg,var(--mid),var(--deep));color:#fff;border-color:transparent;text-align:center}
+  .stancebox{display:flex;flex-direction:column;gap:8px}
+  .stancebox textarea{width:100%;min-height:70px;padding:11px;border:1.5px solid var(--bright);border-radius:11px;font-family:'Georgia',serif;font-size:.9rem;background:#fff;resize:vertical}
+  .stancebox textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(92,200,232,.18)}
+  .stancedone{background:#e3f4ec;border:1.5px solid var(--ok);border-radius:11px;padding:11px 13px;font-size:.85rem;color:#1f7d52;line-height:1.5}
+  .stancedone b{color:#15623e}
+  /* student info */
+  .sinfo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}
+  .sfield{margin-bottom:10px}.sfield:last-child{margin-bottom:0}
+  /* Peer Interview */
+  .interviewscript{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  .iscard{display:flex;gap:10px;align-items:flex-start;background:#f4fbfd;border:1px solid var(--bright);border-radius:11px;padding:10px 12px;font-size:.85rem;line-height:1.55;color:var(--ink)}
+  .iscard i{color:var(--muted);font-style:italic}
+  .isnum{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.78rem;display:flex;align-items:center;justify-content:center}
+  .recorderbox{background:#fff8ee;border:2px solid var(--amber);border-radius:13px;padding:14px;text-align:center;margin-bottom:10px}
+  .recstatus{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.85rem;color:var(--amber-deep);margin-bottom:10px}
+  .recbtns{display:flex;gap:10px;justify-content:center}
+  .recbtn{padding:11px 20px;border-radius:11px;border:none;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.85rem;cursor:pointer;color:#fff}
+  .recbtn.start{background:linear-gradient(135deg,#e8556b,#c4344a)}
+  .recbtn.stop{background:linear-gradient(135deg,#5b7689,#3d5266)}
+  .recbtn:disabled{opacity:.4;cursor:default}
+  .collabcheck{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;font-size:.86rem;line-height:1.5;color:var(--ink);cursor:pointer;margin-bottom:14px}
+  /* Warm-Up Games */
+  .gamebox{background:linear-gradient(160deg,#fff,#f4fbfd);border:2px solid var(--bright);border-radius:14px;padding:18px;text-align:center}
+  .gamehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-family:'Trebuchet MS',sans-serif;font-weight:bold}
+  .gtimer{font-size:1.1rem;color:#c4344a}
+  .gscore{font-size:.9rem;color:var(--deep)}
+  .gamestartbtn{background:linear-gradient(135deg,var(--mid),var(--deep));color:#fff;border:none;border-radius:11px;padding:12px 24px;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.9rem;cursor:pointer;margin-top:10px}
+  .gamestartbtn:disabled{opacity:.4;cursor:default}
+  .gameresult{margin-top:12px;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.95rem;color:var(--ok);min-height:20px}
+  .medalbig{font-size:3rem;line-height:1.2;animation:medalpop .5s ease}
+  .medaltitle{font-size:1.05rem;color:var(--amber-deep);margin-bottom:6px}
+  @keyframes medalpop{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+  .gflash{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:1.2rem;color:var(--ok);opacity:0;pointer-events:none;background:#fff;border-radius:14px;padding:8px 18px;box-shadow:0 6px 18px -6px rgba(0,0,0,.25);z-index:5}
+  .gflash.show{animation:gflashpop .8s ease forwards}
+  @keyframes gflashpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+  #g1box{position:relative}
+  .g1card{background:#fff;border:2px solid var(--line);border-radius:12px;padding:24px 16px;font-size:1.05rem;color:var(--ink);min-height:60px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .g1btns{display:flex;gap:12px}
+  .g1btn{flex:1;padding:16px 8px;border-radius:12px;border:none;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.9rem;color:#fff;cursor:pointer}
+  .g1btn.global{background:linear-gradient(135deg,#1b6e9b,#0a4a6b)}
+  .g1btn.local{background:linear-gradient(135deg,#c47a1a,#8a5405)}
+  .g1btn small{display:block;font-weight:normal;font-size:.7rem;opacity:.9}
+  .g2grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 auto 10px;max-width:360px}
+  .g2card{height:64px;background:linear-gradient(135deg,var(--mid),var(--deep));border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.62rem;font-weight:bold;padding:4px;cursor:pointer;text-align:center;line-height:1.2}
+  .g2card.flipped{background:#fff;color:var(--ink);border:2px solid var(--bright)}
+  .g2card.matched{background:#e3f4ec;color:#1f7d52;border:2px solid var(--ok);cursor:default}
+  .g3q{background:#fff;border:2px solid var(--line);border-radius:12px;padding:20px 16px;font-size:1rem;color:var(--ink);min-height:50px;margin-bottom:12px}
+  .g3opts{display:flex;flex-direction:column;gap:9px}
+  .g3opt{padding:13px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-size:.9rem;color:var(--ink);cursor:pointer;text-align:left}
+  .g3opt.correct{background:#e3f4ec;border-color:var(--ok);color:#1f7d52;font-weight:bold}
+  .g3opt.wrong{background:#fbe8e4;border-color:var(--bad);color:#b8442a}
+  .scoresummary{background:var(--mist);border-radius:10px;padding:11px 13px;font-size:.86rem;color:var(--deep);font-weight:bold;text-align:center;margin-bottom:12px}
+  .collabcheck input{margin-top:2px;flex:0 0 auto;width:17px;height:17px;accent-color:var(--ok);cursor:pointer}
+  .sfield label{display:block;font-family:'Trebuchet MS',sans-serif;font-size:.72rem;font-weight:bold;color:var(--mid);margin-bottom:4px}
+  .sfield .req{color:var(--amber-deep);font-size:.66rem;font-weight:normal}
+  .sfield input,.sfield select{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;font-family:'Georgia',serif;font-size:.9rem;color:var(--ink);background:#fdffff}
+  .sfield input:focus,.sfield select:focus{outline:none;border-color:var(--bright);box-shadow:0 0 0 3px rgba(92,200,232,.15)}
+  .srow{display:flex;gap:10px}.srow .sfield{flex:1}
+  /* drafts */
+  .draftbox{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:11px}
+  .draftbox.d1{background:#f4fbfd;border-color:var(--bright)}
+  .draftbox.d2{background:#fffaf2;border-color:#f0dcc0}
+  .draftbox.d3{background:#f3fbf6;border-color:#cce9d2}
+  .drafthead{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.84rem;color:var(--deep);margin-bottom:8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .dtag{font-size:.62rem;font-weight:normal;background:#fff;border:1px solid var(--line);color:var(--muted);padding:2px 8px;border-radius:10px}
+  .draftsteps{font-size:.78rem;color:var(--amber-deep);background:var(--warm);border-radius:9px;padding:8px 11px;margin-bottom:9px;line-height:1.55;border-left:3px solid var(--amber)}
+  .draftsteps b{color:#8a4a06}
+  .fbacklabel{font-size:.78rem;color:var(--mid);font-weight:bold;margin:9px 0 5px}
+  textarea.fbackbox{min-height:80px;border:1.5px solid var(--bright);background:#f4fbfd}
+  .draftbox textarea[readonly]{background:#eef6f9;color:var(--ink)}
+  .frecord textarea{min-height:90px}
+  .submitbtn{width:100%;background:linear-gradient(135deg,#1f9d55,#15803d);color:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.95rem;padding:15px;border-radius:12px;border:none;cursor:pointer;box-shadow:0 6px 18px -6px rgba(31,157,85,.5)}
+  .submitbtn:active{transform:scale(.99)}
+  .submitnote{font-size:.78rem;color:var(--muted);text-align:center;margin-top:8px;line-height:1.5}
+  .submitnote.ok{color:var(--ok);font-weight:bold}
+  .qstring{font-family:'Courier New',monospace;font-size:1.3rem;font-weight:bold;letter-spacing:4px;text-align:center;color:var(--deep);background:var(--mist);border-radius:9px;padding:10px;margin-bottom:8px}
+  .pscore{background:linear-gradient(160deg,#fff,#f4fbfd);border:1.5px solid var(--bright);border-radius:13px;padding:14px}
+  .psintro{font-size:.82rem;color:var(--ink);line-height:1.5;margin-bottom:11px}
+  /* round score entry (mini form after each feedback box) */
+  .roundbox{background:#f4fbfd;border:1.5px solid var(--bright);border-radius:11px;padding:12px 13px;margin:10px 0 16px}
+  .roundbox .rtitle{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.8rem;color:var(--deep);margin-bottom:9px}
+  .rscoregrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+  .rscoreitem{text-align:center}
+  .rscoreitem label{display:block;font-family:'Trebuchet MS',sans-serif;font-size:.62rem;font-weight:bold;color:var(--muted);margin-bottom:3px}
+  .rscoreitem input{width:100%;text-align:center;padding:7px 0;border:1.5px solid var(--line);border-radius:8px;font-size:.95rem;font-weight:bold;color:var(--deep)}
+  .rscoreitem input:focus{outline:none;border-color:var(--bright)}
+  .ruptakegrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:6px}
+  .ruptakeitem label{display:block;font-family:'Trebuchet MS',sans-serif;font-size:.62rem;font-weight:bold;color:var(--muted);margin-bottom:3px;line-height:1.3}
+  .ruptakeitem input{width:100%;text-align:center;padding:7px 0;border:1.5px solid var(--line);border-radius:8px;font-size:.9rem;font-weight:bold;color:var(--deep)}
+  .simcheck{margin-top:8px;font-size:.78rem;font-weight:bold;padding:8px 10px;border-radius:8px;display:none}
+  .simcheck.ok{background:#e3f4ec;color:#1f7d52;display:block}
+  .simcheck.warn{background:#fbe8e4;color:#b8442a;display:block}
+  /* Writer's Growth Dashboard */
+  .growdash{background:linear-gradient(160deg,#fff,#f4fbfd);border:2px solid var(--bright);border-radius:14px;padding:16px;margin:14px 0}
+  .growdash h3{font-family:'Trebuchet MS',sans-serif;font-size:1rem;color:var(--deep);margin:0 0 12px;display:flex;align-items:center;gap:7px}
+  .gdsection{margin-bottom:16px}
+  .gdsection .gdlabel{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.76rem;color:var(--mid);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+  .gdtable{width:100%;border-collapse:collapse;font-size:.82rem}
+  .gdtable th,.gdtable td{padding:6px 8px;text-align:center;border-bottom:1px solid var(--line)}
+  .gdtable th{font-family:'Trebuchet MS',sans-serif;color:var(--muted);font-size:.7rem}
+  .gdtable td.dimname{text-align:left;font-weight:bold;color:var(--deep)}
+  .gdbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:3px}
+  .gdbar i{display:block;height:100%;background:linear-gradient(90deg,var(--bright),var(--ok));border-radius:4px}
+  .gdgain{font-size:1.6rem;font-weight:bold;color:var(--ok);font-family:'Trebuchet MS',sans-serif}
+  .gduptake{display:flex;gap:10px}
+  .gduptake .gdcard{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+  .gdcard .gdbig{font-size:1.3rem;font-weight:bold;color:var(--deep);font-family:'Trebuchet MS',sans-serif}
+  .gdcard .gdsmall{font-size:.68rem;color:var(--muted)}
+  .gdcross{background:#fff8ee;border:1px solid #f0dcc0;border-radius:9px;padding:9px 11px;font-size:.8rem;color:var(--amber-deep);line-height:1.6}
+  .gdmeaning{background:#f3fbf6;border:1px solid #cce9d2;border-radius:9px;padding:9px 11px;font-size:.8rem;color:#1f7d52;line-height:1.6}
+  /* closing motto card */
+  .mottocard{background:linear-gradient(160deg,#2a1a3e,#1a1230);color:#e8e0f8;border-radius:14px;padding:18px;margin:16px 0;text-align:center}
+  .mottocard .mtitle{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.85rem;color:#ffd24a;margin-bottom:10px}
+  .mottocard .mquote{font-size:.95rem;line-height:1.8;font-style:italic}
+  .mottocard .mquote b{color:#7fd8a8;font-style:normal}
+  .psdim{margin-bottom:10px}
+  .psdim .pslab{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+  .psdim .pscode{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.66rem;color:#fff;padding:3px 8px;border-radius:6px}
+  .psdim .psnm{font-size:.8rem;font-weight:bold}.psdim .psnm small{font-weight:normal;color:var(--muted);font-style:italic}
+  .psrow{display:flex;gap:5px}
+  .psbtn{flex:1;padding:8px 0;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.82rem;color:var(--muted);cursor:pointer;transition:.12s}
+  .psbtn:active{transform:scale(.95)}
+  .psbtn.on{color:#fff;border-color:transparent}
+  .pstotal{text-align:center;font-family:'Trebuchet MS',sans-serif;font-size:.95rem;color:var(--deep);background:var(--mist);border-radius:9px;padding:10px;margin-top:10px}
+  .pstotal b{color:var(--mid);font-size:1.15rem}
+  .psnote{font-size:.78rem;color:var(--amber-deep);background:var(--warm);border:1px solid #f0dcc0;border-radius:9px;padding:9px 11px;margin-top:9px;line-height:1.5}
+  .writetask{background:linear-gradient(160deg,#0a2a43,#1b6e9b);color:#dcefff;border-radius:11px;padding:12px 14px;font-size:.86rem;line-height:1.6;margin:8px 0 10px}
+  .writetask b{color:#ffd89b}
+  .wtlabel{font-family:'Trebuchet MS',sans-serif;font-size:.6rem;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:5px}
+  .wttip{display:block;font-size:.72rem;color:#a9cfe8;font-style:italic;margin-top:6px}
+  /* diagnostic report */
+  .diagintro{font-size:.82rem;color:var(--ink);line-height:1.55;margin-bottom:11px;background:var(--mist);border-radius:10px;padding:11px 13px}
+  .dash{display:flex;flex-direction:column;gap:8px}
+  .dashrow{display:flex;align-items:center;gap:9px}
+  .dashcode{flex:0 0 auto;width:40px;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.72rem;color:#fff;padding:4px 0;border-radius:6px;text-align:center}
+  .dashbar{flex:1;background:#eef2f5;border-radius:7px;height:20px;overflow:hidden;position:relative}
+  .dashfill{height:100%;border-radius:7px;transition:width .5s ease}
+  .dashval{flex:0 0 auto;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.78rem;color:var(--deep);width:36px;text-align:right}
+  .flagbox{border-radius:11px;padding:13px;font-size:.86rem;line-height:1.55}
+  .flagbox.ok{background:#e3f4ec;border:1.5px solid var(--ok);color:#1f7d52}
+  .flagbox.warn{background:var(--warm);border:1.5px solid var(--amber);color:var(--amber-deep)}
+  .flagbox.alert{background:#fbe8e4;border:1.5px solid var(--bad);color:#a8341f}
+  .flagbox .flagttl{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.9rem;margin-bottom:4px}
+  .planbox{display:flex;flex-direction:column;gap:10px}
+  .planstep{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 13px;border-left:4px solid var(--mid)}
+  .planstep .pstepnum{display:inline-block;background:var(--mid);color:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:.7rem;padding:2px 9px;border-radius:10px;margin-bottom:6px}
+  .planstep .pstepttl{font-weight:bold;color:var(--deep);font-size:.88rem;margin-bottom:5px}
+  .planstep .pstepbody{font-size:.83rem;color:var(--ink);line-height:1.6}
+  .planstep .pstepbody b{color:var(--mid)}
+  .planstep .pstephow{background:var(--mist);border-radius:8px;padding:8px 10px;margin-top:7px;font-size:.8rem;color:var(--deep);line-height:1.55}
+  .planref{font-size:.78rem;color:var(--muted);font-style:italic;background:#fbf6ff;border:1px solid #e6d8f5;border-radius:9px;padding:9px 11px;margin-top:4px}
+
+</style>
+</head>
+<body>
+<noscript>
+  <div style="background:#fbe8e4;border:2px solid #d8604a;border-radius:12px;padding:20px;margin:20px;font-family:sans-serif;color:#8a2b1c;text-align:center">
+    <div style="font-size:1.3rem;font-weight:bold;margin-bottom:8px">⚠️ ต้องเปิด JavaScript</div>
+    บทเรียนนี้ต้องใช้ JavaScript จึงจะคลิกได้ กรุณาเปิดในเว็บเบราว์เซอร์ (Chrome / Safari) โดยตรง<br>
+    This lesson needs JavaScript. Please open it in a web browser (Chrome / Safari) directly.
+  </div>
+</noscript>
+
+<div class="app">
+  <header>
+    <div class="lvband">Microlearning Unit with GenAI · State 1 Beginner (Part 2: Write &amp; Fight!) <span class="lvdots"><i class="off"></i><i class="off"></i><i class="off"></i><i></i></span></div>
+    <h1>Discuss Both Views and Give an Opinion — <span class="glow">Alaska Is Melting</span></h1>
+    <p class="sub" style="font-weight:bold;color:var(--mid);margin-top:8px">CbKST-Based Diagnostic and Monitoring System for English Paragraph Writing Competency</p>
+    <p class="sub" style="font-weight:bold;color:var(--mid)">and Differentiated Learning Management</p>
+  </header>
+
+  <div class="cmdbox" style="margin:0 0 12px">👋 <b>ยินดีต้อนรับกลับ!</b> วันนี้เราจะได้ลงมือ<b>เขียนจริง</b> พร้อม AI Coach ช่วยให้คำแนะนำ สู้ ๆ นะคะ 💪</div>
+
+  <div class="progwrap" id="progwrap" style="display:none">
+    <div class="progtop">
+      <span class="pt2" id="progtext">0 / 3 done</span>
+      <span class="badges" id="badgeRow"></span>
+    </div>
+    <div class="progbar"><i id="progfill"></i></div>
+  </div>
+
+  <nav class="rail" id="rail" style="display:none"></nav>
+
+
+  <!-- HUB -->
+  <section class="panel show" data-hub="1">
+    <div class="card">
+      <div class="hubhead">
+        <div class="htitle">🧭 Your learning path / เส้นทางการเรียนของคุณ</div>
+        <div class="hsub">4 short steps. Do them in order, or pick one. / 4 ขั้นสั้น ๆ ทำตามลำดับ หรือเลือกทำได้</div>
+      </div>
+      <div class="hub" id="hub"></div>
+      <div class="hubtotal">⏱️ About 60 minutes in total · earn a badge for each step / รวมราว 60 นาที · ได้เหรียญทุกขั้น</div>
+    </div>
+  </section>
+
+
+  <!-- PANEL 4: WARM-UP GAMES (review + collaboration) -->
+  <section class="panel" data-step="0">
+    <div class="card">
+      <h2>⑥ Warm-Up Games <span class="lvl">ทบทวนก่อนเขียน + เล่นกับเพื่อน</span></h2>
+      <div class="wgoalbox">
+        <div class="wgtitle">🎯 เป้าหมายกิจกรรมนี้</div>
+        <div class="wgtext">ทบทวนคำศัพท์ คำเชื่อม และการแยกมุมมอง (Global/Local) ผ่านการเล่นเกม เพื่อเตรียมความพร้อมก่อนเขียนจริง และฝึกทักษะการทำงานร่วมกับผู้อื่นผ่าน Pair-Share</div>
+      </div>
+      <div class="cmdbox">📌 <b>คำสั่ง:</b> เล่นให้ครบทั้ง 3 เกมตามลำดับ แล้วเลื่อนลงไปทำ Pair-Share กับเพื่อนด้านล่างสุด</div>
+
+      <div class="subtabs" id="gameTabs">
+        <button class="subtab on" data-g="0" onclick="gameTab(0)">🌍 เกม 1 · Sort</button>
+        <button class="subtab" data-g="1" onclick="gameTab(1)">🎯 เกม 2 · Match</button>
+        <button class="subtab" data-g="2" onclick="gameTab(2)">🏆 เกม 3 · Quiz</button>
+      </div>
+
+      <div class="subpane" id="gamePane0">
+        <div class="gamebox" id="g1box">
+          <div class="gamehead">
+            <span class="gtimer" id="g1Timer">⏱️ 60</span>
+            <span class="gscore" id="g1Score">คะแนน: 0</span>
+          </div>
+          <div class="g1card" id="g1Card">กดเริ่มเพื่อเล่น</div>
+          <div class="g1btns">
+            <button class="g1btn global" onclick="g1Answer('global')">🌍 Global<br><small>ทั้งโลก</small></button>
+            <button class="g1btn local" onclick="g1Answer('local')">📍 Local<br><small>เฉพาะอะแลสกา</small></button>
+          </div>
+          <button class="gamestartbtn" id="g1Start" onclick="startGame1()">▶️ เริ่มเกม 1</button>
+          <div class="gameresult" id="g1Result"></div>
+        </div>
+      </div>
+
+      <div class="subpane" id="gamePane1" style="display:none">
+        <div class="gamebox">
+          <div class="gamehead">
+            <span class="gtimer" id="g2Timer">⏱️ 0:00</span>
+            <span class="gscore" id="g2Score">คู่ที่จับได้: 0/6</span>
+          </div>
+          <div class="g2grid" id="g2Grid"></div>
+          <button class="gamestartbtn" id="g2Start" onclick="startGame2()">▶️ เริ่มเกม 2</button>
+          <div class="gameresult" id="g2Result"></div>
+        </div>
+      </div>
+
+      <div class="subpane" id="gamePane2" style="display:none">
+        <div class="gamebox">
+          <div class="gamehead">
+            <span class="gtimer" id="g3Timer">⏱️ 120</span>
+            <span class="gscore" id="g3Score">ข้อที่: 0/15</span>
+          </div>
+          <div class="g3q" id="g3Q">กดเริ่มเพื่อเล่น</div>
+          <div class="g3opts" id="g3Opts"></div>
+          <button class="gamestartbtn" id="g3Start" onclick="startGame3()">▶️ เริ่มเกม 3</button>
+          <div class="gameresult" id="g3Result"></div>
+        </div>
+      </div>
+
+      <div class="secttl"><span class="dot"></span>🤝 Pair-Share — เทียบคะแนนกับเพื่อน</div>
+      <div class="cmdbox">📌 <b>คำสั่ง:</b> หันหน้าจอให้เพื่อนดู เทียบคะแนนทั้ง 3 เกม คุยกันว่าใครพลาดข้อไหนเพราะอะไร แล้วกรอกด้านล่าง</div>
+      <div class="sfield"><label>ชื่อเพื่อนที่แลกคะแนนด้วย / Partner's name</label><input type="text" id="partnerName" placeholder="เช่น สมชาย ใจดี"></div>
+      <div class="scoresummary" id="scoreSummary">คะแนนของฉัน: เกม 1 = – · เกม 2 = – · เกม 3 = –</div>
+      <div class="reflect">
+        <label><input type="checkbox" class="collabchk"> ฉันเทียบคะแนนกับเพื่อนแล้ว / I compared scores with my partner</label>
+        <label><input type="checkbox" class="collabchk"> เราคุยกันว่าพลาดข้อไหนเพราะอะไร / We discussed what we got wrong and why</label>
+        <label><input type="checkbox" class="collabchk"> ฉันรู้สึกพร้อมมากขึ้นที่จะเขียนแล้ว / I feel more ready to write now</label>
+      </div>
+
+      <div class="nav"><button class="btn btn-back" onclick="go('hub')">🧭 Hub</button><button class="btn btn-next" onclick="if(markDone())go(1)">Next: Write →</button></div>
+    </div>
+  </section>
+
+  <!-- PANEL 5: WRITE (heavy scaffold, part by part) -->
+  <!-- PANEL 5: WRITE (heavy scaffold, part by part) -->
+  <section class="panel" data-step="1">
+    <div class="card">
+      <h2>⑦ Write it, part by part <span class="lvl">เติมทีละกล่อง</span></h2>
+      <div class="wgoalbox">
+        <div class="wgtitle">🎯 เป้าหมายกิจกรรมนี้</div>
+        <div class="wgtext">เขียนย่อหน้า <b>Discuss Both Views and Give an Opinion</b> ให้ครบ <b>5 ส่วน</b> โดยใช้นั่งร้าน (scaffold) ด้านล่างช่วยคิด — ยังจำโครงสร้าง 5 ส่วนจากกิจกรรมก่อนหน้าได้ไหมคะ? Topic → View 1 → View 2 → Opinion → Conclusion</div>
+      </div>
+      <div class="writetask">
+        <div class="wtlabel">📝 Your task / โจทย์ของคุณ</div>
+        Some people believe the melting of Alaska is a <b>global danger</b>, while others think it is only a <b>local problem</b> for Alaska. <b>Discuss both views and give your opinion.</b> <span class="wttip">เขียน 1 ย่อหน้า 5 ส่วน / Write one paragraph (5 parts)</span>
+      </div>
+      <div class="goal">เติมทีละกล่อง ประกอบร่างเป็นย่อหน้า · ค่อย ๆ เขียนทีละกล่อง คิดไม่ออก? ลองดูสูตรประกอบร่างและเลือกข้อมูลด้านล่างไปใช้ได้เลย!</div>
+      <div class="cmdbox">📌 <b>คำสั่ง:</b> เขียนคำตอบด้วยคำพูดของตัวเองในกล่องสีขาวด้านล่างของแต่ละส่วน — <b>ห้ามคัดลอกทั้งประโยคจาก Sentence Starters ไปวาง</b> ให้ใช้ Sentence Starters เป็นแนวทางเริ่มต้นเท่านั้น แล้วเติมความคิดของตัวเองต่อให้ครบเป็นประโยค</div>
+      <div id="writeBoxes"></div>
+      <button class="assemble" onclick="assemble()">🧩 Put my 5 boxes together / รวม 5 กล่องเป็นย่อหน้า</button>
+      <div class="nav"><button class="btn btn-back" onclick="go(0)">← Back</button><button class="btn btn-next" onclick="if(markDone())go(2)">Next: Review →</button></div>
+    </div>
+  </section>
+
+
+  <!-- PANEL 6: REVIEW, REFLECT & SUBMIT -->
+  <section class="panel" data-step="2">
+    <div class="card">
+      <h2>⑧ Review &amp; Feedback <span class="lvl">ทบทวน · รับ Feedback · ดูพัฒนาการ</span></h2>
+      <div class="wgoalbox">
+        <div class="wgtitle">🎯 เป้าหมายกิจกรรมนี้</div>
+        <div class="wgtext">ฝึกกระบวนการเขียนแบบมีการปรับปรุง (Process Writing) โดยรับ Feedback จาก AI Coach ครบ 3 รอบ แก้ไขงานตามคำแนะนำจริง ๆ และเห็นพัฒนาการของตนเองผ่านแดชบอร์ดการเติบโต</div>
+      </div>
+      <div class="cmdbox">📌 <b>คำสั่ง:</b> กรอกข้อมูลและทำตามลำดับให้ครบทุกช่อง (ข้อมูลนักเรียน → 3 ร่าง → บันทึก AI → คิดก่อนเชื่อ AI → คะแนนซ้อม) แล้วไปทำ Writing Log ต่อ (กิจกรรม ⑨) เพื่อส่งงานจริง</div>
+
+      <div class="secttl"><span class="dot"></span>ข้อมูลนักเรียน / Student Info</div>
+      <div class="sinfo">
+        <div class="sfield"><label>ชื่อ-นามสกุล / Full Name</label><input type="text" id="stuName" placeholder="เช่น เด็กหญิงสมหญิง ใจดี"></div>
+        <div class="srow">
+          <div class="sfield"><label>ชั้น / Class</label><select id="stuClass"></select></div>
+          <div class="sfield"><label>เลขที่ / No.</label><input type="number" id="stuNo" min="1" max="50" placeholder="เช่น 12"></div>
+        </div>
+        <div class="sfield"><label>อีเมลโรงเรียน / School Email <span class="req">* สำหรับ PRISM</span></label><input type="email" id="stuEmail" placeholder="example@school.ac.th"></div>
+      </div>
+
+      <div class="secttl"><span class="dot"></span>พื้นที่พัฒนางานเขียน / The 3 Drafts &amp; AI Coach</div>
+      <div class="coachintro">🤝 AI Coach เป็น <b>คู่คิด (buddy)</b> ที่ให้คำแนะนำและคะแนนซ้อม แต่ <b>จะไม่แก้งานให้</b> — นักเรียนแก้เอง · มีสิทธิแก้ไข 2 ครั้ง (ร่างแรก → แก้ครั้งที่ 1 → ฉบับสมบูรณ์)</div>
+
+      <div class="draftbox d1">
+        <div class="drafthead">📄 My First Draft / ร่างแรก <span class="dtag">จากขั้น Write</span></div>
+        <div class="draftsteps">📌 <b>คำสั่ง:</b> 1) ร่างนี้ดึงมาจากขั้น Write ให้อัตโนมัติ อ่านทวนก่อน 2) กดปุ่ม "Copy Prompt" ด้านล่าง 3) ไปวางในแอป AI (เช่น Claude) 4) อ่าน feedback ที่ AI ให้ให้ครบ 5) กลับมาแก้ไขในกล่อง "Second Draft" ด้านล่างนี้</div>
+        <div class="essay" id="essayOut" style="margin-bottom:8px"><span class="empty">Go to step Write and fill the boxes. / ไปขั้น Write เติมกล่องก่อน</span></div>
+        <textarea class="full" id="draft1" readonly placeholder="ร่างแรกจะมาจากขั้น Write อัตโนมัติ..."></textarea>
+        <div class="counter">Words: <b id="cw1">0</b></div>
+        <button class="coachbtn first" onclick="copyDraft(1,this)">📋 Copy Prompt สำหรับตรวจ First Draft</button>
+        <div class="fbacklabel">📋 <b>วาง Feedback ที่ได้จาก First Draft ที่นี่</b> (ก่อนไปเขียน Second Draft)</div>
+        <textarea class="full fbackbox" id="feedback1" placeholder="คัดลอกคำตอบทั้งหมดที่ AI Coach ให้จาก First Draft มาวางที่นี่..."></textarea>
+        <div class="roundbox">
+          <div class="rtitle">📊 คะแนนที่ AI ให้ First Draft (ดูจากคำตอบด้านบน) — จุดเริ่มต้นของเธอ</div>
+          <div class="rscoregrid">
+            <div class="rscoreitem"><label>TR</label><input type="number" min="1" max="5" id="r0_TR" oninput="updateDashboard()"></div>
+            <div class="rscoreitem"><label>CC</label><input type="number" min="1" max="5" id="r0_CC" oninput="updateDashboard()"></div>
+            <div class="rscoreitem"><label>LR</label><input type="number" min="1" max="5" id="r0_LR" oninput="updateDashboard()"></div>
+            <div class="rscoreitem"><label>GRA</label><input type="number" min="1" max="5" id="r0_GRA" oninput="updateDashboard()"></div>
+            <div class="rscoreitem"><label>ME</label><input type="number" min="1" max="5" id="r0_ME" oninput="updateDashboard()"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="draftbox d2">
+        <div class="drafthead">✏️ My Second Draft / แก้ครั้งที่ 1 <span class="dtag">หลังรับ feedback รอบ 1</span></div>
+        <div class="draftsteps">📌 <b>คำสั่ง:</b> 1) แก้ไขงานตาม feedback ที่ได้จากรอบ First Draft พิมพ์ฉบับแก้ไขในกล่องด้านล่าง 2) กดปุ่ม "Copy Prompt" 3) ไปวางในแอป AI อีกครั้ง 4) อ่าน feedback รอบใหม่ให้ครบ 5) กลับมาแก้ไขในกล่อง "Final Draft" ด้านล่างนี้</div>
+        <textarea class="full" id="draft2" placeholder="แก้งานตามคำแนะนำของ AI Coach แล้วพิมพ์ที่นี่..." oninput="cwUpd(2);checkSimilarity(1)"></textarea>
+        <div class="counter">Words: <b id="cw2">0</b></div>
+        <div class="simcheck" id="simCheck1"></div>
+        <button class="coachbtn second" onclick="copyDraft(2,this)">📋 Copy Prompt สำหรับตรวจ Second Draft</button>
+        <div class="fbacklabel">📋 <b>วาง Feedback ที่ได้จาก Second Draft ที่นี่</b> (ก่อนไปเขียน Final Draft)</div>
+        <textarea class="full fbackbox" id="feedback2" placeholder="คัดลอกคำตอบทั้งหมดที่ AI Coach ให้จาก Second Draft มาวางที่นี่..."></textarea>
+        <div class="roundbox">
+          <div class="rtitle">📊 คะแนนที่ AI ให้ Second Draft + Round 1 Feedback Uptake</div>
+          <div class="rscoregrid">
+            <div class="rscoreitem"><label>TR</label><input type="number" min="1" max="5" id="r1_TR" oninput="updateDashboard()"></div>
+            <div class="rscoreitem"><label>CC</label><input type="number" min="1" max="5" id="r1_CC" oninput="updateDashboard()"></div>
+            <div class="rscoreitem"><label>LR</label><input type="number" min="1" max="5" id="r1_LR" oninput="updateDashboard()"></div>
+            <div class="rscoreitem"><label>GRA</label><input type="number" min="1" max="5" id="r1_GRA" oninput="updateDashboard()"></div>
+            <div class="rscoreitem"><label>ME</label><input type="number" min="1" max="5" id="r1_ME" oninput="updateDashboard()"></div>
+          </div>
+          <div class="ruptakegrid">
+            <div class="ruptakeitem"><label>Feedback ทั้งหมดกี่ข้อ</label><input type="number" min="0" id="r1_total" oninput="updateDashboard()"></div>
+            <div class="ruptakeitem"><label>แก้ไปกี่ข้อ</label><input type="number" min="0" id="r1_done" oninput="updateDashboard()"></div>
+            <div class="ruptakeitem"><label>ในนั้นเป็น Meaning Revision กี่ข้อ</label><input type="number" min="0" id="r1_meaning" oninput="updateDashboard()"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="draftbox d3">
+        <div class="drafthead">✨ My Final Draft / ฉบับสมบูรณ์ <span class="dtag">ส่งครู</span></div>
+        <div class="draftsteps">📌 <b>คำสั่ง:</b> 1) แก้ไขงานตาม feedback รอบล่าสุดให้สมบูรณ์ที่สุด พิมพ์ในกล่องด้านล่าง 2) กดปุ่ม "Copy Prompt" เพื่อให้ AI ตรวจรอบสุดท้าย 3) วางคำตอบที่ได้ (feedback + คะแนนซ้อม) ลงในช่อง "บันทึกหลักฐานจาก AI" ด้านล่าง เพื่อเก็บเป็นหลักฐานก่อนส่งครู</div>
+        <textarea class="full" id="draft3" placeholder="ปรับเป็นฉบับสมบูรณ์ที่สุดของคุณที่นี่..." oninput="cwUpd(3);checkSimilarity(2)"></textarea>
+        <div class="counter">Words: <b id="cw3">0</b></div>
+        <div class="simcheck" id="simCheck2"></div>
+        <button class="coachbtn final" onclick="copyDraft(3,this)">📋 Copy Prompt สำหรับตรวจ Final Draft</button>
+      </div>
+
+      <div class="secttl"><span class="dot"></span>บันทึกหลักฐานจาก AI / AI Feedback Record</div>
+      <div class="frecord frecord-final">
+        <p class="frecord-lead">📥 วาง Feedback &amp; คะแนนซ้อมจาก AI <b>รอบ Final Draft</b> ที่นี่ / Paste the AI's <b>Final Draft</b> feedback here</p>
+        <textarea class="full airec-final" id="aiRecord" placeholder="คัดลอกคำตอบของ AI Coach รอบ Final Draft (คะแนนซ้อม + จุดแข็ง/จุดอ่อน/จุดที่ต้องพัฒนา) มาวางที่นี่ เพื่อเก็บเป็นหลักฐาน..."></textarea>
+        <div class="roundbox">
+          <div class="rtitle">📊 คะแนนที่ AI ให้ Final Draft + Round 2 Feedback Uptake</div>
+          <div class="rscoregrid">
+            <div class="rscoreitem"><label>TR</label><input type="number" min="1" max="5" id="r2_TR" oninput="updateDashboard()"></div>
+            <div class="rscoreitem"><label>CC</label><input type="number" min="1" max="5" id="r2_CC" oninput="updateDashboard()"></div>
+            <div class="rscoreitem"><label>LR</label><input type="number" min="1" max="5" id="r2_LR" oninput="updateDashboard()"></div>
+            <div class="rscoreitem"><label>GRA</label><input type="number" min="1" max="5" id="r2_GRA" oninput="updateDashboard()"></div>
+            <div class="rscoreitem"><label>ME</label><input type="number" min="1" max="5" id="r2_ME" oninput="updateDashboard()"></div>
+          </div>
+          <div class="ruptakegrid">
+            <div class="ruptakeitem"><label>Feedback ทั้งหมดกี่ข้อ</label><input type="number" min="0" id="r2_total" oninput="updateDashboard()"></div>
+            <div class="ruptakeitem"><label>แก้ไปกี่ข้อ</label><input type="number" min="0" id="r2_done" oninput="updateDashboard()"></div>
+            <div class="ruptakeitem"><label>ในนั้นเป็น Meaning Revision กี่ข้อ</label><input type="number" min="0" id="r2_meaning" oninput="updateDashboard()"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="thinkbox" id="thinkbox">
+        <div class="thinkbanner">⚡ BOSS BATTLE ⚡</div>
+        <div class="thinkhead">🤖 ระวัง! AI ตัวร้ายกำลังจะหลอกเธอ! <span class="thsub">Think Before You Trust</span></div>
+
+        <div class="battlearena" id="battleArena">
+          <div class="fighter ai" id="aiFighter">
+            <svg viewBox="0 0 120 130" width="100" height="108" id="aiRobot">
+              <!-- antenna -->
+              <line x1="60" y1="18" x2="60" y2="5" stroke="#2a8c6a" stroke-width="3"/><circle cx="60" cy="4" r="4" fill="#e8556b" class="aibulb"/>
+              <!-- head -->
+              <rect x="22" y="18" width="76" height="62" rx="14" fill="#2fa676" stroke="#1f7d56" stroke-width="2.5"/>
+              <rect x="30" y="80" width="60" height="10" rx="4" fill="#1f7d56"/>
+              <!-- evil eyes (default) -->
+              <g id="aiEyes">
+                <path class="eye-evil" d="M34 40 L52 46 L34 52 Z" fill="#fff"/>
+                <path class="eye-evil" d="M86 40 L68 46 L86 52 Z" fill="#fff"/>
+                <circle cx="44" cy="46" r="3.5" fill="#0c2a1e" class="pupilL"/>
+                <circle cx="76" cy="46" r="3.5" fill="#0c2a1e" class="pupilR"/>
+              </g>
+              <!-- mouth -->
+              <path id="aiMouth" d="M40 64 Q60 76 80 64" fill="none" stroke="#0c2a1e" stroke-width="3" stroke-linecap="round"/>
+              <!-- body hint -->
+              <rect x="34" y="92" width="52" height="30" rx="8" fill="#2fa676" stroke="#1f7d56" stroke-width="2"/>
+              <circle cx="48" cy="107" r="4" fill="#bdf0d8"/><circle cx="60" cy="107" r="4" fill="#bdf0d8"/><circle cx="72" cy="107" r="4" fill="#bdf0d8"/>
+            </svg>
+            <div class="speech ai" id="aiSpeech">"เชื่อฉันสิ! ฉันคือ AI ฉันไม่เคยผิด เธอแค่ทำตามที่ฉันบอกก็พอ ไม่ต้องคิดเยอะ~" 😏</div>
+          </div>
+
+          <div class="vs" id="vsBolt">⚔️</div>
+
+          <div class="fighter brain" id="brainFighter">
+            <svg viewBox="0 0 120 130" width="96" height="104">
+              <!-- brain -->
+              <path d="M60 24 Q40 18 34 36 Q20 40 26 58 Q20 74 38 80 Q44 96 60 90 Q76 96 82 80 Q100 74 94 58 Q100 40 86 36 Q80 18 60 24 Z" fill="#ffb3c8" stroke="#d46a8a" stroke-width="2.5"/>
+              <path d="M60 28 L60 90 M44 40 Q56 50 44 60 Q56 70 46 82 M76 40 Q64 50 76 60 Q64 70 74 82" fill="none" stroke="#d46a8a" stroke-width="2" opacity="0.7"/>
+              <!-- hero eyes -->
+              <circle cx="50" cy="56" r="4.5" fill="#3a2030"/><circle cx="70" cy="56" r="4.5" fill="#3a2030"/>
+              <circle cx="51.5" cy="54.5" r="1.5" fill="#fff"/><circle cx="71.5" cy="54.5" r="1.5" fill="#fff"/>
+              <path d="M50 70 Q60 78 70 70" fill="none" stroke="#3a2030" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- power aura when winning (hidden by default via css) -->
+            </svg>
+            <div class="speech brain" id="brainSpeech">"เดี๋ยวก่อน! ฉันจะคิดเอง 🧠💪"</div>
+          </div>
+        </div>
+
+        <div class="hpwrap"><span class="hplabel">พลังสมองเธอ / Your Brain Power</span><div class="hpbar"><div class="hpfill" id="hpFill"></div></div><span class="hptext" id="hpText">0%</span></div>
+
+        <div class="thinkintro">เอาชนะ AI ตัวร้ายด้วยการ <b>คิดเอง</b>! ติ๊กให้ครบทั้ง 3 ด่าน แล้วสมองเธอจะชนะ 🏆</div>
+
+        <div class="thinkchecks">
+          <label><input type="checkbox" class="thinkchk"> <span class="chkico">📖</span> <span>ด่าน 1: ฉัน <b>อ่าน feedback ของ AI ครบทุกจุด</b> แล้ว (ไม่ปล่อยผ่าน!)</span></label>
+          <label><input type="checkbox" class="thinkchk"> <span class="chkico">🧠</span> <span>ด่าน 2: ฉัน <b>เข้าใจว่าทำไม AI แนะนำแบบนั้น</b> (ไม่แก้ตามแบบงง ๆ)</span></label>
+          <label><input type="checkbox" class="thinkchk"> <span class="chkico">⚖️</span> <span>ด่าน 3: ฉัน <b>ตัดสินใจเองแล้ว</b> ว่าจะเชื่อจุดไหน ไม่เชื่อจุดไหน</span></label>
+        </div>
+
+        <p class="thinkqlabel">💬 <b>อาวุธลับ — คำสั่ง:</b> เขียนอย่างน้อย 1 ข้อ ว่ามีคำแนะนำไหนของ AI ที่เธอ <b>ไม่เห็นด้วย</b> หรืออยากทำ <b>ต่างจากที่ AI บอก</b> พร้อมบอกเหตุผลสั้น ๆ ว่าทำไม (เขียนแล้วเท่มาก!)</p>
+        <textarea id="aiCritique" placeholder="เช่น: AI บอกให้เปลี่ยนคำนี้ แต่ฉันว่าคำเดิมดีกว่า เพราะ... / AI said... but I think..."></textarea>
+        <div class="thinkstatus" id="thinkStatus"></div>
+      </div>
+
+      <div class="secttl"><span class="dot"></span>📊 แดชบอร์ดการเติบโตของนักเขียน / My Writing Growth Dashboard</div>
+      <div class="growdash">
+        <h3>📈 Rubric Score — งานเขียนดีขึ้นไหม</h3>
+        <div class="gdsection">
+          <table class="gdtable" id="gdScoreTable"></table>
+          <div style="text-align:center;margin-top:10px">
+            <div class="gdgain" id="gdGainScore">+0</div>
+            <div style="font-size:.72rem;color:var(--muted)">คะแนนที่เพิ่มขึ้นตั้งแต่ First Draft ถึง Final Draft</div>
+          </div>
+        </div>
+
+        <h3>🔄 Feedback Uptake — นำ Feedback ไปใช้แค่ไหน</h3>
+        <div class="gdsection gduptake">
+          <div class="gdcard"><div class="gdbig" id="gdUptake1">0%</div><div class="gdsmall">Round 1<br>(First→Second)</div></div>
+          <div class="gdcard"><div class="gdbig" id="gdUptake2">0%</div><div class="gdsmall">Round 2<br>(Second→Final)</div></div>
+        </div>
+
+        <h3>✨ Revision Quality — แก้แบบไหน</h3>
+        <div class="gdsection">
+          <div class="gdmeaning" id="gdMeaning">ยังไม่มีข้อมูล</div>
+        </div>
+
+        <h3>🎯 Cut-point Crossing — ข้ามเกณฑ์สมรรถนะหรือยัง</h3>
+        <div class="gdsection">
+          <div class="gdcross" id="gdCross">ยังไม่มีข้อมูล</div>
+        </div>
+      </div>
+
+      <div class="mottocard">
+        <div class="mtitle">✍️ ก่อนไปต่อ... อ่านสิ่งนี้สักนิด</div>
+        <div class="mquote">"นักเขียนที่เก่ง ไม่ใช่คนที่เขียนถูกตั้งแต่แรก<br>แต่คือคนที่กล้า<b>อ่าน Feedback</b>ด้วยใจเปิดกว้าง<br>และ<b>แก้ไขด้วยความคิดของตัวเอง</b><br><br>AI เป็นแค่กระจกที่ช่วยสะท้อน ไม่ใช่คนตัดสิน<br>จงฝึกคิด วิเคราะห์ และเชื่อสมองของเธอเองเสมอ 🧠✨"</div>
+      </div>
+
+      <div class="nav"><button class="btn btn-back" onclick="go(1)">← Back</button><button class="btn btn-next" onclick="if(markDone())go(3)">Next: Writing Log →</button></div>
+    </div>
+  </section>
+
+
+  <!-- PANEL 8: WRITING LOG -->
+  <section class="panel" data-step="3">
+    <div class="card">
+      <h2>⑨ Writing Log <span class="lvl">ตรวจสอบตนเอง · สะท้อนคิด · ส่งงาน</span></h2>
+      <div class="wgoalbox">
+        <div class="wgtitle">🎯 เป้าหมายกิจกรรมนี้</div>
+        <div class="wgtext">ตรวจสอบตนเองว่างานเขียนครบองค์ประกอบหรือไม่ สะท้อนคิดเกี่ยวกับกระบวนการเขียนของตนเอง ดูรายงานการวินิจฉัยสมรรถนะ (Diagnostic Report) และส่งงานฉบับสมบูรณ์เข้าระบบ</div>
+      </div>
+      <div class="cmdbox">📌 <b>คำสั่ง:</b> ทำตามลำดับให้ครบทุกส่วน (ตรวจสอบตนเอง → สะท้อนคิด → ดูรายงานวินิจฉัย) แล้วกดปุ่มส่งงานด้านล่างสุด</div>
+
+      <div class="secttl"><span class="dot"></span>ตรวจสอบตนเอง + สะท้อนคิด / Self-Check &amp; Reflect <span style="font-weight:normal;font-size:.7rem;color:var(--muted)">(คุยกับน้องระบบ 🤖)</span> <button class="botrestartbtn" onclick="logBotRestart()" title="กดผิดหรืออยากเริ่มใหม่? กดตรงนี้ได้เลย">🔄 เริ่มคุยใหม่</button></div>
+      <div class="botchatbox">
+        <div class="botlog" id="logBotLog"></div>
+        <div class="botinputarea" id="logBotInputArea"></div>
+      </div>
+      <div style="display:none">
+        <input type="checkbox" class="selfchk" id="sc0">
+        <input type="checkbox" class="selfchk" id="sc1">
+        <input type="checkbox" class="selfchk" id="sc2">
+        <input type="checkbox" class="selfchk" id="sc3">
+        <input type="checkbox" class="selfchk" id="sc4">
+        <textarea id="refl1"></textarea>
+        <textarea id="refl2"></textarea>
+      </div>
+
+      <div class="secttl"><span class="dot"></span>รายงานการวินิจฉัย / My Diagnostic Report</div>
+      <div class="diagintro">📈 รายงานนี้คำนวณอัตโนมัติจากคะแนน Final Draft ที่คุณกรอกไว้ในกิจกรรม ⑧ แล้ว — ไม่ต้องกรอกซ้ำ</div>
+      <div class="result show" id="prismResult">
+        <div class="secttl" style="margin-top:14px"><span class="dot"></span>Knowledge State / สถานะความรู้</div>
+        <div class="statebox" id="stateBox"></div>
+        <div class="secttl" style="margin-top:14px"><span class="dot"></span>9 binary sub-items / ข้อย่อยทวิวิถี (q1–q9)</div>
+        <div class="qstring" id="qstring"></div>
+        <div class="qgrid" id="qgrid"></div>
+        <div class="secttl" style="margin-top:14px"><span class="dot"></span>Dashboard / แดชบอร์ด 5 มิติ</div>
+        <div class="dash" id="dash"></div>
+        <div class="secttl" style="margin-top:14px"><span class="dot"></span>Diagnostic Signal / สัญญาณวินิจฉัย</div>
+        <div class="flagbox" id="flagBox"></div>
+        <div class="secttl" style="margin-top:14px"><span class="dot"></span>แผนพัฒนาตนเอง 3 ขั้น / My 3-Step Improvement Plan</div>
+        <div class="planbox" id="planBox"></div>
+      </div>
+
+      <div class="secttl"><span class="dot"></span>ส่งงาน / Submit</div>
+      <button class="submitbtn" onclick="submitToGoogleForm()">🚀 ส่งงานเข้า Google Form</button>
+      <div class="submitnote" id="submitNote"></div>
+
+      <div class="nav"><button class="btn btn-back" onclick="go(2)">← Back</button><button class="btn btn-next" onclick="markDone();window.print()">🖨️ Finish &amp; Print/PDF</button></div>
+    </div>
+  </section>
+</div>
+
+<div class="badge-pop" id="badgePop"></div>
+
+<script>
+/* =================================================================
+   ครู: ใส่วิดีโอ YouTube ตรงนี้ (TEACHER: PUT YOUR VIDEO HERE)
+   วิธีทำ: 1) เปิดคลิป YouTube  2) คัดลอกรหัสหลัง v= ในลิงก์
+   ตัวอย่างลิงก์: https://www.youtube.com/watch?v=ABC123xyz
+   รหัสคือ ABC123xyz  -> วางไว้ในเครื่องหมายคำพูดข้างล่าง
+   ถ้าเว้นว่าง "" จะแสดงเป็นช่องว่างเปล่า
+==================================================================*/
+var STOPS=[["⑥","Games","เกม"],["⑦","Write","เขียน"],["⑧","Review","ทบทวน"],["⑨","Log","บันทึก"]];
+var HUBINFO=[
+  {t:"Warm-Up Games",d:"Play 3 games to review before writing. / เล่น 3 เกมทบทวนก่อนเขียน",time:"~12 min",stars:1,rank:"Player / นักเล่นเกม"},
+  {t:"Write it, part by part",d:"Build your paragraph with help. / เขียนทีละกล่อง",time:"~12 min",stars:2,rank:"Writer / นักเขียน"},
+  {t:"Review & reflect",d:"Check your work and reflect. / ตรวจและสะท้อนคิด",time:"~8 min",stars:3,rank:"Champion / แชมเปี้ยน"},
+  {t:"Writing Log",d:"Self-check, reflect, and submit. / ตรวจสอบตนเอง สะท้อนคิด ส่งงาน",time:"~5 min",stars:4,rank:"Logger / นักบันทึก"}
+];
+var done=[false,false,false,false];
+var current=null;
+
+var rail=document.getElementById("rail");
+// a panel is unlocked if it's panel 0, or the panel before it is done
+function unlocked(i){return i===0||done[i-1]}
+var hub=document.getElementById("hub");
+function starStr(n){var s="";for(var i=0;i<4;i++)s+=(i<n?"★":"☆");return s}
+function renderHub(){hub.innerHTML="";HUBINFO.forEach(function(h,i){
+  var lock=!unlocked(i)&&!done[i];
+  var b=document.createElement("button");b.className="hubcard"+(done[i]?" done":"")+(lock?" locked":"");
+  b.innerHTML='<span class="hn">'+(done[i]?"✓":(lock?"🔒":(i+1)))+'</span><span class="htxt"><span class="ht">'+h.t+'</span><span class="hd">'+(lock?'Finish step '+i+' first / ทำขั้น '+i+' ก่อน':h.d)+'</span></span>'+
+    '<span class="hmeta"><span class="htime">'+h.time+'</span>'+(done[i]?'<div class="hcheck" style="font-size:.66rem;letter-spacing:1px;color:var(--amber-deep)">'+starStr(h.stars)+'</div>':'')+'</span>';
+  b.onclick=function(){if(lock){nudge(i);return}go(i)};hub.appendChild(b)})}
+renderHub();
+
+function renderRail(){
+  rail.innerHTML="";
+  STOPS.forEach(function(s,i){
+    var lock=!unlocked(i)&&!done[i];
+    var b=document.createElement("button");
+    b.className="stop"+(current===i?" active":"")+(done[i]?" done":"");
+    b.style.opacity=(unlocked(i)||done[i])?"1":"0.4";
+    b.innerHTML='<span class="n">'+(done[i]?"✓":s[0])+'</span><br>'+s[1]+'<small>'+s[2]+'</small>';
+    b.onclick=function(){if(lock){nudge(i);return}go(i)};
+    rail.appendChild(b);
+  });
+}
+renderRail();
+
+function nudge(i){
+  var pop=document.getElementById("badgePop");
+  pop.innerHTML='<div style="font-size:1.8rem">🔒</div><div class="btx" style="color:var(--mid)">Locked / ยังล็อกอยู่</div><div class="bth">Finish step '+i+' first. / ทำขั้น '+i+' ให้เสร็จก่อน</div>';
+  pop.classList.add("show");setTimeout(function(){pop.classList.remove("show")},1600);
+}
+
+function renderProgress(){
+  var n=done.filter(Boolean).length;
+  document.getElementById("progtext").textContent=n+" / 4 done · "+(n===4?"Champion! 🎉":"keep going");
+  document.getElementById("progfill").style.width=(n/4*100)+"%";
+  document.getElementById("badgeRow").innerHTML=HUBINFO.map(function(h,i){return '<span class="bd'+(done[i]?" got":"")+'" style="font-size:.78rem">'+(done[i]?"★":"☆")+'</span>'}).join('');
+}
+renderProgress();
+
+function showBadge(i){
+  var h=HUBINFO[i];
+  var pop=document.getElementById("badgePop");
+  pop.innerHTML='<div style="font-size:1.4rem;letter-spacing:2px;color:#e8a23d">'+starStr(h.stars)+'</div><div class="btx">Level up! '+h.stars+' ★ / เลื่อนระดับ!</div><div class="bth">'+h.rank+'</div>';
+  pop.classList.add("show");setTimeout(function(){pop.classList.remove("show")},1900);
+}
+
+function blockMsg(emoji,title,detail){
+  var pop=document.getElementById("badgePop");
+  pop.innerHTML='<div style="font-size:1.8rem">'+emoji+'</div><div class="btx" style="color:var(--amber-deep)">'+title+'</div><div class="bth">'+detail+'</div>';
+  pop.classList.add("show");setTimeout(function(){pop.classList.remove("show")},2200);
+}
+
+// ===== Warm-Up Games: 3 mini-games =====
+function gameTab(i){
+  document.querySelectorAll("#gameTabs .subtab").forEach(function(t){t.classList.toggle("on",+t.dataset.g===i)});
+  [0,1,2].forEach(function(n){document.getElementById("gamePane"+n).style.display=(n===i?"block":"none")});
+}
+var gameScores={g1:0,g2:0,g3:0};
+var gamesDone={g1:false,g2:false,g3:false};
+
+// --- GAME 1: Speed Sort Global/Local ---
+var SORT_ITEMS=[
+ {t:"Sea levels rising around the world",a:"global"},
+ {t:"Roads and highways collapsing",a:"local"},
+ {t:"World temperatures increasing",a:"global"},
+ {t:"Insects destroying Alaska's forests",a:"local"},
+ {t:"Flooding on low islands everywhere",a:"global"},
+ {t:"Utility poles falling over",a:"local"},
+ {t:"Climate change affecting the whole planet",a:"global"},
+ {t:"Homes damaged by thawing ground",a:"local"},
+ {t:"Extreme weather in many countries",a:"global"},
+ {t:"Villages being forced to relocate",a:"local"},
+ {t:"Melting ice caps affecting oceans globally",a:"global"},
+ {t:"Local wildlife losing habitat in Alaska",a:"local"},
+ {t:"Countries everywhere feeling the effects",a:"global"},
+ {t:"Beetles damaging trees inside Alaska",a:"local"},
+ {t:"Coral reefs dying around the world",a:"global"},
+ {t:"A single Alaskan town losing its school",a:"local"},
+ {t:"Global weather patterns becoming extreme",a:"global"},
+ {t:"One coastal village needing to move",a:"local"},
+ {t:"Scientists worldwide warning about the future",a:"global"},
+ {t:"A local bridge damaged by soft ground",a:"local"}
+];
+var g1Idx=0,g1Time=60,g1Timer=null,g1Correct=0,g1Order=[];
+function startGame1(){
+  g1Idx=0;g1Time=60;g1Correct=0;
+  g1Order=SORT_ITEMS.slice().sort(function(){return Math.random()-.5});
+  document.getElementById("g1Start").disabled=true;
+  document.getElementById("g1Result").textContent="";
+  g1ShowCard();
+  g1Timer=setInterval(function(){
+    g1Time--;document.getElementById("g1Timer").textContent="⏱️ "+g1Time;
+    if(g1Time<=0)endGame1();
+  },1000);
+}
+function g1ShowCard(){
+  if(g1Idx>=g1Order.length){endGame1();return}
+  document.getElementById("g1Card").textContent=g1Order[g1Idx].t;
+}
+function getMedal(pct){
+  if(pct>=90)return {e:"🏆",t:"สุดยอด! Perfect Master!"};
+  if(pct>=70)return {e:"🥇",t:"เก่งมาก! Gold!"};
+  if(pct>=50)return {e:"🥈",t:"ดีมาก! Silver!"};
+  if(pct>=30)return {e:"🥉",t:"โอเค! Bronze!"};
+  return {e:"💪",t:"สู้ต่อไปนะ!"};
+}
+function g1Answer(choice){
+  if(g1Idx>=g1Order.length)return;
+  var correct=choice===g1Order[g1Idx].a;
+  if(correct){g1Correct++;g1Flash("✅ เก่งมาก!");}else{g1Flash("❌ พลาดนิดนึง");}
+  document.getElementById("g1Score").textContent="คะแนน: "+g1Correct+" "+"⭐".repeat(Math.min(g1Correct,5));
+  g1Idx++;g1ShowCard();
+  if(g1Idx>=g1Order.length)endGame1();
+}
+function g1Flash(msg){
+  var el=document.getElementById("g1Flash");
+  if(!el){el=document.createElement("div");el.id="g1Flash";el.className="gflash";document.getElementById("g1box").appendChild(el);}
+  el.textContent=msg;el.classList.remove("show");void el.offsetWidth;el.classList.add("show");
+}
+function endGame1(){
+  clearInterval(g1Timer);
+  gameScores.g1=g1Correct;gamesDone.g1=true;
+  var pct=Math.round(g1Correct/g1Order.length*100);
+  var m=getMedal(pct);
+  document.getElementById("g1Start").disabled=false;
+  document.getElementById("g1Start").textContent="🔄 เล่นอีกครั้ง";
+  document.getElementById("g1Card").textContent=m.e+" จบเกม!";
+  document.getElementById("g1Result").innerHTML='<div class="medalbig">'+m.e+'</div><div class="medaltitle">'+m.t+'</div>ได้ '+g1Correct+' / '+g1Order.length+' ข้อถูก! ('+pct+'%)';
+  updateScoreSummary();
+}
+
+// --- GAME 2: Connector Match-Up (memory flip) ---
+var MATCH_PAIRS=[
+ {c:"However,",f:"Shows contrast"},
+ {c:"For example,",f:"Gives an example"},
+ {c:"In conclusion,",f:"Summarizes the paragraph"},
+ {c:"Because",f:"Gives a reason"},
+ {c:"In my opinion,",f:"Shows your own view"},
+ {c:"Moreover,",f:"Adds more information"},
+ {c:"On the other hand,",f:"Shows another view"},
+ {c:"As a result,",f:"Shows a result"}
+];
+var g2Cards=[],g2Flipped=[],g2Matched=0,g2Time=0,g2Timer=null,g2Locked=false;
+function startGame2(){
+  var cards=[];
+  MATCH_PAIRS.forEach(function(p,i){cards.push({id:i,text:p.c,type:"c"});cards.push({id:i,text:p.f,type:"f"});});
+  g2Cards=cards.sort(function(){return Math.random()-.5});
+  g2Flipped=[];g2Matched=0;g2Time=0;g2Locked=false;g2Attempts=0;
+  document.getElementById("g2Score").textContent="คู่ที่จับได้: 0/"+MATCH_PAIRS.length;
+  document.getElementById("g2Start").disabled=true;
+  document.getElementById("g2Result").textContent="";
+  g2Render();
+  g2Timer=setInterval(function(){
+    g2Time++;var m=Math.floor(g2Time/60),s=g2Time%60;
+    document.getElementById("g2Timer").textContent="⏱️ "+m+":"+(s<10?"0":"")+s;
+  },1000);
+}
+function g2Render(){
+  var grid=document.getElementById("g2Grid");grid.innerHTML="";
+  g2Cards.forEach(function(card,idx){
+    var el=document.createElement("div");
+    el.className="g2card"+(card.matched?" matched":(g2Flipped.indexOf(idx)>=0?" flipped":""));
+    el.textContent=(card.matched||g2Flipped.indexOf(idx)>=0)?card.text:"❓";
+    el.onclick=function(){g2Click(idx)};
+    grid.appendChild(el);
+  });
+}
+var g2Attempts=0;
+function g2Click(idx){
+  if(g2Locked||g2Cards[idx].matched||g2Flipped.indexOf(idx)>=0)return;
+  g2Flipped.push(idx);g2Render();
+  if(g2Flipped.length===2){
+    g2Locked=true;g2Attempts++;
+    var a=g2Cards[g2Flipped[0]],b=g2Cards[g2Flipped[1]];
+    if(a.id===b.id&&a.type!==b.type){
+      a.matched=true;b.matched=true;g2Matched++;
+      document.getElementById("g2Score").textContent="คู่ที่จับได้: "+g2Matched+"/"+MATCH_PAIRS.length+" 🎉";
+      g2Flipped=[];g2Locked=false;g2Render();
+      if(g2Matched===MATCH_PAIRS.length)endGame2();
+    }else{
+      setTimeout(function(){g2Flipped=[];g2Locked=false;g2Render();},800);
+    }
+  }
+}
+function endGame2(){
+  clearInterval(g2Timer);
+  gameScores.g2=g2Matched;gamesDone.g2=true;
+  var pct=Math.round(MATCH_PAIRS.length/g2Attempts*100);
+  var m=getMedal(pct);
+  document.getElementById("g2Start").disabled=false;
+  document.getElementById("g2Start").textContent="🔄 เล่นอีกครั้ง";
+  document.getElementById("g2Result").innerHTML='<div class="medalbig">'+m.e+'</div><div class="medaltitle">'+m.t+'</div>🎉 จับคู่ครบใน '+Math.floor(g2Time/60)+":"+((g2Time%60)<10?"0":"")+(g2Time%60)+' ('+g2Attempts+' ครั้งที่ลอง)';
+  updateScoreSummary();
+}
+
+// --- GAME 3: Vocabulary Blitz Quiz ---
+var QUIZ_ITEMS=[
+ {q:"What does 'collapse' mean?",o:["fall down","grow bigger","become colorful"],a:0},
+ {q:"Which connector shows contrast?",o:["For example,","However,","Therefore,"],a:1},
+ {q:"'Sea levels rising worldwide' is a...",o:["Global issue","Local issue"],a:0},
+ {q:"What does 'thaw' mean?",o:["freeze","melt","break"],a:1},
+ {q:"Which word means 'very serious danger'?",o:["crisis","example","opinion"],a:0},
+ {q:"'Roads collapsing in Alaska' is a...",o:["Global issue","Local issue"],a:1},
+ {q:"Which connector introduces an example?",o:["In conclusion,","For example,","However,"],a:1},
+ {q:"What does 'relocate' mean?",o:["move to a new place","stay the same","grow taller"],a:0},
+ {q:"Which connector is used to conclude?",o:["Because","In conclusion,","For example,"],a:1},
+ {q:"'Insects destroying forests' is a...",o:["Global issue","Local issue"],a:1},
+ {q:"What does 'permafrost' mean?",o:["permanently frozen ground","hot desert sand","ocean water"],a:0},
+ {q:"Which connector shows an additional point?",o:["Moreover,","However,","In conclusion,"],a:0},
+ {q:"What does 'crisis' mean?",o:["a serious problem","a happy event","a small mistake"],a:0},
+ {q:"'Coral reefs dying worldwide' is a...",o:["Global issue","Local issue"],a:0},
+ {q:"Which connector shows a result?",o:["Because","As a result,","For example,"],a:1}
+];
+var g3Idx=0,g3Time=120,g3Timer=null,g3Correct=0,g3Order=[],g3Locked=false;
+function startGame3(){
+  g3Idx=0;g3Time=120;g3Correct=0;g3Locked=false;
+  g3Order=QUIZ_ITEMS.slice().sort(function(){return Math.random()-.5});
+  document.getElementById("g3Start").disabled=true;
+  document.getElementById("g3Result").textContent="";
+  g3ShowQ();
+  g3Timer=setInterval(function(){
+    g3Time--;document.getElementById("g3Timer").textContent="⏱️ "+g3Time;
+    if(g3Time<=0)endGame3();
+  },1000);
+}
+function g3ShowQ(){
+  if(g3Idx>=g3Order.length){endGame3();return}
+  g3Locked=false;
+  document.getElementById("g3Score").textContent="ข้อที่: "+(g3Idx+1)+"/"+g3Order.length;
+  document.getElementById("g3Q").textContent=g3Order[g3Idx].q;
+  var opts=document.getElementById("g3Opts");opts.innerHTML="";
+  g3Order[g3Idx].o.forEach(function(opt,i){
+    var b=document.createElement("button");b.className="g3opt";b.textContent=opt;
+    b.onclick=function(){g3Answer(i,b)};
+    opts.appendChild(b);
+  });
+}
+function g3Answer(i,btn){
+  if(g3Locked)return;g3Locked=true;
+  var correct=g3Order[g3Idx].a;
+  if(i===correct){g3Correct++;btn.classList.add("correct");btn.innerHTML=btn.innerHTML+" ✅";}else{btn.classList.add("wrong");btn.innerHTML=btn.innerHTML+" ❌";}
+  document.getElementById("g3Score").textContent="ข้อที่: "+(g3Idx+1)+"/"+g3Order.length+" · ถูก "+g3Correct+" ⭐";
+  setTimeout(function(){g3Idx++;g3ShowQ()},700);
+}
+function endGame3(){
+  clearInterval(g3Timer);
+  gameScores.g3=g3Correct;gamesDone.g3=true;
+  var pct=Math.round(g3Correct/g3Order.length*100);
+  var m=getMedal(pct);
+  document.getElementById("g3Start").disabled=false;
+  document.getElementById("g3Start").textContent="🔄 เล่นอีกครั้ง";
+  document.getElementById("g3Q").textContent=m.e+" จบเกม!";
+  document.getElementById("g3Opts").innerHTML="";
+  document.getElementById("g3Result").innerHTML='<div class="medalbig">'+m.e+'</div><div class="medaltitle">'+m.t+'</div>ได้ '+g3Correct+' / '+g3Order.length+' ข้อถูก! ('+pct+'%)';
+  updateScoreSummary();
+}
+
+function updateScoreSummary(){
+  document.getElementById("scoreSummary").innerHTML="คะแนนของฉัน: เกม 1 = "+(gamesDone.g1?gameScores.g1+"/"+SORT_ITEMS.length:"–")+" · เกม 2 = "+(gamesDone.g2?gameScores.g2+"/"+MATCH_PAIRS.length:"–")+" · เกม 3 = "+(gamesDone.g3?gameScores.g3+"/"+QUIZ_ITEMS.length:"–");
+}
+
+function panelComplete(i){
+  if(i===0){ // Warm-Up Games: all 3 games done + partner name + collaboration checklist
+    if(!gamesDone.g1){gameTab(0);blockMsg("🌍","เกม 1 ยังไม่จบ","เล่นเกม Speed Sort ให้จบก่อนนะคะ (หมดเวลาหรือทำครบทุกข้อ)");return false}
+    if(!gamesDone.g2){gameTab(1);blockMsg("🎯","เกม 2 ยังไม่จบ","จับคู่การ์ดให้ครบทุกคู่ก่อนนะคะ");return false}
+    if(!gamesDone.g3){gameTab(2);blockMsg("🏆","เกม 3 ยังไม่จบ","เล่น Vocabulary Blitz ให้จบก่อนนะคะ");return false}
+    var pname=(document.getElementById("partnerName")||{}).value||"";
+    if(!pname.trim()){blockMsg("🤝","ยังไม่มีชื่อเพื่อน","กรอกชื่อเพื่อนที่เทียบคะแนนด้วยก่อนนะคะ");return false}
+    var collabOk=Array.prototype.every.call(document.querySelectorAll(".collabchk"),function(c){return c.checked});
+    if(!collabOk){blockMsg("🤝","เช็คลิสต์ Pair-Share ยังไม่ครบ","ติ๊กเช็คลิสต์ให้ครบทุกข้อก่อนนะคะ");return false}
+    return true;
+  }
+  if(i===1){ // Write: all 5 boxes filled
+    var filled=["topic","v1","v2","op","close"].every(function(k){return boxVals[k]&&boxVals[k].trim().length>0});
+    if(!filled){blockMsg("✍️","Almost there! / ใกล้แล้ว","Fill all 5 boxes to earn the Writer star. / เขียนครบ 5 กล่อง");return false}
+    return true;
+  }
+  if(i===3){ // Writing Log: must tick self-report checkbox
+    var chk=document.getElementById("logDoneChk");
+    if(!chk||!chk.checked){blockMsg("📝","ยังไม่เสร็จ / Not yet","กรอก Writing Log แล้วติ๊กช่องยืนยันก่อนนะคะ / Fill the log, then tick the confirm box");return false}
+    return true;
+  }
+    return true; // panel 2 (Review)
+}
+
+function markDone(){
+  if(current===null||done[current])return true;
+  if(!panelComplete(current))return false;
+  done[current]=true;renderProgress();renderRail();showBadge(current);return true;
+}
+
+function go(n){
+  var hubP=document.querySelector('[data-hub]');
+  if(typeof n==="number"&&!unlocked(n)&&!done[n]){nudge(n);return}
+  if('speechSynthesis' in window){speechSynthesis.cancel();}
+  document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("show")});
+  if(n==="hub"){current=null;hubP.classList.add("show");
+    document.getElementById("rail").style.display="none";
+    document.getElementById("progwrap").style.display="none";
+    renderHub();renderProgress();window.scrollTo({top:0,behavior:"smooth"});return}
+  hubP.classList.remove("show");current=n;
+  document.querySelector('[data-step="'+n+'"]').classList.add("show");
+  document.getElementById("rail").style.display="flex";
+  document.getElementById("progwrap").style.display="block";
+  document.querySelectorAll(".stop").forEach(function(s,i){s.classList.toggle("active",i===n);s.classList.toggle("done",done[i]);s.style.opacity=(unlocked(i)||done[i])?"1":"0.4"});
+  if(n===2)renderEssay();
+  if(n===3)renderDiagnosticReport();
+  window.scrollTo({top:0,behavior:"smooth"})}
+
+var WB=[
+ {key:"topic",cls:"wb-topic",title:"Part 1 · Introduction / แนะนำปัญหา",
+  trick:"\u201cเปิดประเด็นให้เห็นสองมุมมอง\u201d (แค่บอกว่าคนเถียงกันเรื่องอะไร ยังไม่ต้องเลือกข้าง!)",
+  guided:["What is happening to the ice in Alaska?","Are there two different views about this problem?"],
+  conj:["Today","Currently","Right now"],
+  starter:"_____, Alaska has a very big problem. The ice and the ground are _____ (melting / freezing) very fast. Some people think this is a _____ (global / small) danger, but other people think it is only a _____ (local / good) problem.",
+  formula:"[คำเชื่อมเปิด] + [สถานการณ์] + [2 มุมมองที่ต่างกัน]"},
+ {key:"v1",cls:"wb-v1",title:"Part 2 · View 1 / มุมมองที่ 1: ปัญหาระดับโลก",
+  trick:"\u201cมุมมองแรกว่าไง ยกเหตุผลใส่พร้อมตัวอย่าง\u201d (ฝั่งแรกคิดยังไง ทำไมถึงคิดแบบนั้น?)",
+  guided:["Why do some people say this is a global danger?","Does the melting ice affect the whole world?"],
+  conj:["First","On one hand","For one group"],
+  starter:"_____, some people believe it is a danger for the whole _____ (world / city). Because a lot of ice is melting, it can change the climate everywhere. It can also make the sea levels go _____ (up / down).",
+  formula:"[คำเชื่อมเปิดมุมมอง] + [ความเชื่อฝั่งแรก] + [เหตุผล/ตัวอย่าง]"},
+ {key:"v2",cls:"wb-v2",title:"Part 3 · View 2 / มุมมองที่ 2: ปัญหาแค่ในอะแลสกา",
+  trick:"\u201cอีกมุมมองคิดต่าง ใช้คำเชื่อมสร้างจุดพลิก\u201d (เปลี่ยนฝั่งแล้ว! อย่าลืมคำเชื่อมขัดแย้ง)",
+  guided:["Why do other people argue it is only a local problem?","What happens to the roads, utility poles, and forests inside Alaska?"],
+  conj:["But","However","On the other hand"],
+  starter:"_____, other people say it is only a problem inside _____ (Alaska / Thailand). For example, the melting ground makes roads and utility poles _____ (collapse / grow). Also, warmer weather brings insects to destroy the local _____ (forests / cars).",
+  formula:"[คำเชื่อมขัดแย้ง] + [ความเชื่อฝั่งที่สอง] + [ตัวอย่างในพื้นที่]"},
+ {key:"op",cls:"wb-op",title:"Part 4 · My Opinion / ความคิดเห็นของฉัน",
+  trick:"\u201cถึงตาส่วนตัว ฟันธงให้ชัวร์ว่าเลือกมุมมองไหน\u201d (ตาเราแล้ว! เลือกมา 1 ฝั่งพร้อมให้เหตุผล)",
+  guided:["Do you think this is a warning for everyone?","Is this a \u201cpreview\u201d of the future?"],
+  conj:["In my opinion","I think","For me"],
+  starter:"_____, this is not just a problem for Alaska. It is a big _____ (warning / joke) for everyone. As the text says, horribly, this situation is a \u201cpreview\u201d of the _____ (future / past) for the rest of the world.",
+  formula:"[คำเชื่อมแสดงความเห็น] + [จุดยืนของฉัน] + [เหตุผลสนับสนุน]"},
+ {key:"close",cls:"wb-close",title:"Part 5 · Conclusion / บทสรุป",
+  trick:"\u201cสรุปทิ้งท้าย ห้ามแถมประเด็นใหม่เด็ดขาด\u201d (ย้ำจุดยืนรอบสุดท้าย ปิดจบแบบสวย ๆ)",
+  guided:["Is the melting of Alaska a serious danger?","What should we do?"],
+  conj:["In conclusion","To sum up","Finally"],
+  starter:"_____, the melting of Alaska is a serious warning for the whole world. Therefore, we must _____ (protect / destroy) our earth before it is too late.",
+  formula:"[คำเชื่อมสรุป] + [ย้ำจุดยืน] + [ข้อเสนอ/สิ่งที่ควรทำ]"}
+];
+var wb=document.getElementById("writeBoxes");
+WB.forEach(function(b){
+  if(b.key==="op"){
+    var hint=document.createElement("div");
+    hint.innerHTML='<div class="cmdbox" id="stanceRecallBox" style="display:none">🐻‍❄️ <b>จำจุดยืนจากคาบที่แล้วได้ให้อัตโนมัติแล้วนะ!</b> เราเติมไว้ในกล่อง "ทัศนะส่วนตัว (My Opinion)" ด้านล่างให้แล้ว จะแก้ไขเพิ่มก็ได้เลยค่ะ</div>'+
+    '<div class="cmdbox" id="stanceMissingBox" style="display:none;background:#f4fbfd;border-left:3px solid var(--bright);color:var(--mid)">💭 <b>จำจุดยืนจากคาบที่แล้วไม่ได้เหรอ?</b> ถ้าเคยคัดลอกเก็บไว้ ลองวางในช่อง "ทัศนะส่วนตัว (My Opinion)" ด้านล่างนี้ได้เลย หรือถ้าคิดใหม่ก็ไม่เป็นไรนะ ลองเขียนเองดูอีกครั้ง 😊</div>';
+    wb.appendChild(hint);
+  }
+  var div=document.createElement("div");div.className="wbox "+b.cls;
+  var guided=b.guided.map(function(q,i){return '<div class="wbubble"><span class="wbnum">'+(i+1)+'</span>'+q+'</div>'}).join('');
+  var conj=b.conj.map(function(c){return '<button class="wchip" onclick="insBox(\''+b.key+'\',\''+c.replace(/'/g,"\\'")+', \')">+ '+c+'</button>'}).join('');
+  div.innerHTML='<div class="whead">'+b.title+'</div><div class="wbody">'+
+    '<div class="wtrick">💡 <b>ทริคจำติดใจ:</b> '+b.trick+'</div>'+
+    '<div class="wbubbles"><div class="wblead">❓ Guided Questions / คำถามนำ:</div>'+guided+'</div>'+
+    '<div class="wconnbox"><div class="wlabel" style="margin-top:0">🔗 Conjunctions to use / คำเชื่อมที่ใช้ได้</div><div class="wstart">'+conj+'</div></div>'+
+    '<div class="wlabel">✏️ Sentence Starters / โครงประโยค (เติมในช่องว่าง)</div>'+
+    '<div class="wstarter">'+esc(b.starter)+'</div>'+
+    '<div class="wformula">🧩 <b>สูตรประกอบร่าง:</b> '+b.formula+'</div>'+
+    '<div class="wwritebox"><div class="wwlabel">✍️ เขียนตรงนี้ / Write Here</div>'+
+    '<textarea data-key="'+b.key+'" placeholder="✍️ เขียนส่วนนี้ของคุณ... / Write this part..."></textarea>'+
+    '<div class="wstatus" id="st-'+b.key+'">0 words</div></div>'+
+    '</div>';
+  wb.appendChild(div);
+});
+var boxVals={topic:"",v1:"",v2:"",op:"",close:""};
+wb.addEventListener("input",function(e){if(e.target.tagName==="TEXTAREA"){var k=e.target.dataset.key;boxVals[k]=e.target.value;
+  var n=e.target.value.trim()?e.target.value.trim().split(/\s+/).length:0;var st=document.getElementById("st-"+k);st.textContent=n+" words";st.classList.toggle("ok",n>=4)}});
+function insBox(k,t){var ta=wb.querySelector('textarea[data-key="'+k+'"]');ta.value=(ta.value||"")+t;boxVals[k]=ta.value;ta.focus();
+  var n=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;var st=document.getElementById("st-"+k);st.textContent=n+" words";st.classList.toggle("ok",n>=4)}
+function assemble(){var parts=[boxVals.topic,boxVals.v1,boxVals.v2,boxVals.op,boxVals.close].map(function(x){return x.trim()}).filter(Boolean);
+  var full=parts.join(" ");
+  var d1=document.getElementById("draft1");if(d1){d1.value=full;}
+  go(6);}
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var COACH_PROMPT_1="Act as my friendly 'AI Coach'. I am a Beginner English student writing a paragraph about 'Alaska is Melting' (Discuss Both Views and Give Opinion). Review my First Draft below. Rules:\nScore: Give a practice score out of 25 (TR, CC, LR, GRA, ME - 5 points each). MUST include exactly: '\ud83d\udca1 \u0e2b\u0e21\u0e32\u0e22\u0e40\u0e2b\u0e15\u0e38: \u0e19\u0e35\u0e48\u0e04\u0e37\u0e2d\u0e04\u0e30\u0e41\u0e19\u0e19\u0e0b\u0e49\u0e2d\u0e21\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19 \u0e04\u0e30\u0e41\u0e19\u0e19\u0e08\u0e23\u0e34\u0e07\u0e08\u0e30\u0e21\u0e32\u0e08\u0e32\u0e01\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19\u0e42\u0e14\u0e22\u0e04\u0e38\u0e13\u0e04\u0e23\u0e39\u0e19\u0e30\u0e04\u0e23\u0e31\u0e1a'\nFeedback: Focus on 1-2 major points ONLY — do not overwhelm a beginner with a long list.\n\ud83c\udf1f \u0e08\u0e38\u0e14\u0e41\u0e02\u0e47\u0e07 (Strengths): Link to the 5 dimensions (TR/CC/LR/GRA/ME).\n\ud83d\udd0d \u0e08\u0e38\u0e14\u0e2d\u0e48\u0e2d\u0e19 (Weaknesses): You MUST quote my exact words/sentences. Explain briefly why it needs adjusting.\n\ud83d\udee0\ufe0f \u0e08\u0e38\u0e14\u0e17\u0e35\u0e48\u0e15\u0e49\u0e2d\u0e07\u0e1e\u0e31\u0e12\u0e19\u0e32 (Improvement hints): Give a hint or a guiding question, not a rewritten sentence. DO NOT rewrite my sentences for me. DO NOT give direct answers.\nFinally, end your reply with EXACTLY this block (fill in the numbers, keep the format so I can copy it into my app):\n---\nSCORE SUMMARY: TR=_ CC=_ LR=_ GRA=_ ME=_\n---\nEnd with exactly this reminder (in Thai): '\u0e19\u0e35\u0e48\u0e04\u0e37\u0e2d First Draft \u0e19\u0e31\u0e01\u0e40\u0e23\u0e35\u0e22\u0e19\u0e21\u0e35\u0e2a\u0e34\u0e17\u0e18\u0e34\u0e41\u0e01\u0e49\u0e44\u0e02\u0e07\u0e32\u0e19 2 \u0e04\u0e23\u0e31\u0e49\u0e07 \u0e25\u0e2d\u0e07\u0e19\u0e33\u0e04\u0e33\u0e41\u0e19\u0e30\u0e19\u0e35\u0e49\u0e44\u0e1b\u0e41\u0e01\u0e49\u0e08\u0e23\u0e34\u0e07 \u0e46 \u0e41\u0e25\u0e49\u0e27\u0e2a\u0e48\u0e07 Second Draft \u2014 \u26a0\ufe0f \u0e2a\u0e33\u0e04\u0e31\u0e0d: \u0e23\u0e2d\u0e1a\u0e2b\u0e19\u0e49\u0e32 \u0e15\u0e49\u0e2d\u0e07\u0e41\u0e19\u0e1a First Draft \u0e09\u0e1a\u0e31\u0e1a\u0e19\u0e35\u0e49\u0e21\u0e32\u0e14\u0e49\u0e27\u0e22 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e2b\u0e49\u0e42\u0e04\u0e49\u0e0a\u0e40\u0e17\u0e35\u0e22\u0e1a\u0e44\u0e14\u0e49\u0e27\u0e48\u0e32\u0e04\u0e38\u0e13\u0e41\u0e01\u0e49\u0e08\u0e23\u0e34\u0e07\u0e2b\u0e23\u0e37\u0e2d\u0e40\u0e1b\u0e25\u0e48\u0e32!'\nMy First Draft:\n";
+var COACH_PROMPT_2="Act as my friendly 'AI Coach'. Below is (1) the feedback you gave me after my First Draft, (2) my First Draft, and (3) my Second Draft (revised after that feedback). Rules:\n\nSTEP 1 — FEEDBACK UPTAKE CHECK (do this first): List each specific feedback point from Round 1 (the text under 'MY FEEDBACK FROM ROUND 1' below). For EACH point, check my Second Draft and mark one of: ✅ Revised (quote the new sentence as evidence), \u2716\ufe0f Not revised (quote the unchanged part), or \ud83d\udd3f Partially revised (quote and explain). Present this as a short table or list, one line per feedback point.\n\n\u26a0\ufe0f CRITICAL RULE: If ALL or almost all points are \u2716\ufe0f Not revised (meaning the Second Draft is essentially the same as the First Draft), STOP HERE after the table. Do NOT give a new score. Instead add this line in Thai: '\ud83d\udea8 \u0e40\u0e23\u0e32\u0e2a\u0e31\u0e07\u0e40\u0e01\u0e15\u0e27\u0e48\u0e32\u0e07\u0e32\u0e19\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e41\u0e17\u0e1a\u0e44\u0e21\u0e48\u0e21\u0e35\u0e01\u0e32\u0e23\u0e41\u0e01\u0e49\u0e44\u0e02\u0e40\u0e25\u0e22! \u0e25\u0e2d\u0e07\u0e01\u0e25\u0e31\u0e1a\u0e44\u0e1b\u0e2d\u0e48\u0e32\u0e19\u0e15\u0e32\u0e23\u0e32\u0e07\u0e14\u0e49\u0e32\u0e19\u0e1a\u0e19\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07 \u0e41\u0e25\u0e49\u0e27\u0e25\u0e2d\u0e07\u0e41\u0e01\u0e49\u0e08\u0e23\u0e34\u0e07 \u0e46 \u0e01\u0e48\u0e2d\u0e19\u0e2a\u0e48\u0e07\u0e21\u0e32\u0e43\u0e2b\u0e21\u0e48\u0e19\u0e30' and STOP — do not continue to Step 2 or 3.\n\nSTEP 2 — ONLY IF genuinely revised (at least half the points are ✅ or \ud83d\udd3f): For each ✅/\ud83d\udd3f revision, label it as either \ud83d\udd27 Surface Revision (spelling, punctuation, articles, tense — small fixes) or \ud83d\udca1 Meaning Revision (added a reason/example, changed the opinion, improved the conclusion, restructured an idea — deeper thinking). Praise \ud83d\udca1 Meaning Revisions more, since they show real thinking, not just editing.\n\nSTEP 3 — SCORE: Give a fresh practice score out of 25 (TR, CC, LR, GRA, ME). Include the same teacher-score disclaimer: '\ud83d\udca1 \u0e2b\u0e21\u0e32\u0e22\u0e40\u0e2b\u0e15\u0e38: \u0e19\u0e35\u0e48\u0e04\u0e37\u0e2d\u0e04\u0e30\u0e41\u0e19\u0e19\u0e0b\u0e49\u0e2d\u0e21\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19 \u0e04\u0e30\u0e41\u0e19\u0e19\u0e08\u0e23\u0e34\u0e07\u0e08\u0e30\u0e21\u0e32\u0e08\u0e32\u0e01\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19\u0e42\u0e14\u0e22\u0e04\u0e38\u0e13\u0e04\u0e23\u0e39\u0e19\u0e30\u0e04\u0e23\u0e31\u0e1a'. Then compare each dimension's new score to its Round 1 score (from the feedback text below). If ANY dimension crossed 3 or crossed 4 for the first time (e.g., TR went from 2 to 3, or LR went from 3 to 4), celebrate it clearly: '\ud83c\udf89 \u0e02\u0e49\u0e32\u0e21\u0e40\u0e01\u0e13\u0e11\u0e4c\u0e2a\u0e33\u0e04\u0e31\u0e0d\u0e41\u0e25\u0e49\u0e27! [dimension] \u0e08\u0e32\u0e01 [old] \u0e40\u0e1b\u0e47\u0e19 [new]'.\n\ud83d\udd0d \u0e08\u0e38\u0e14\u0e2d\u0e48\u0e2d\u0e19\u0e17\u0e35\u0e48\u0e40\u0e2b\u0e25\u0e37\u0e2d (Remaining weaknesses): quote exact words.\n\ud83d\udee0\ufe0f \u0e08\u0e38\u0e14\u0e17\u0e35\u0e48\u0e15\u0e49\u0e2d\u0e07\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e15\u0e48\u0e2d (Improvement hints): hints only, no rewriting.\nFinally, end your reply with EXACTLY this block (fill in the numbers, keep the format so I can copy it into my app):\n---\nSCORE SUMMARY: TR=_ CC=_ LR=_ GRA=_ ME=_\nUPTAKE SUMMARY: total feedback points from Round 1=_ revised=_ (of which Meaning Revisions=_)\n---\nEnd with: '\u0e19\u0e35\u0e48\u0e04\u0e37\u0e2d Second Draft \u0e19\u0e33\u0e04\u0e33\u0e41\u0e19\u0e30\u0e19\u0e35\u0e49\u0e44\u0e1b\u0e1b\u0e23\u0e31\u0e1a\u0e40\u0e1b\u0e47\u0e19 Final Draft \u2014 \u26a0\ufe0f \u0e2a\u0e33\u0e04\u0e31\u0e0d: \u0e23\u0e2d\u0e1a\u0e2b\u0e19\u0e49\u0e32 \u0e15\u0e49\u0e2d\u0e07\u0e41\u0e19\u0e1a Second Draft \u0e09\u0e1a\u0e31\u0e1a\u0e19\u0e35\u0e49\u0e21\u0e32\u0e14\u0e49\u0e27\u0e22\u0e40\u0e0a\u0e48\u0e19\u0e01\u0e31\u0e19!'\n\nMY FEEDBACK FROM ROUND 1 (what the AI Coach said about my First Draft):\n";
+var COACH_PROMPT_3="Act as my friendly 'AI Coach'. Below is (1) the feedback you gave me after my Second Draft, (2) my Second Draft, and (3) my Final Draft (revised after that feedback). Rules:\n\nSTEP 1 — FEEDBACK UPTAKE CHECK (do this first): List each specific feedback point from Round 2 (the text under 'MY FEEDBACK FROM ROUND 2' below). For EACH point, check my Final Draft and mark one of: ✅ Revised (quote the new sentence as evidence), \u2716\ufe0f Not revised (quote the unchanged part), or \ud83d\udd3f Partially revised (quote and explain). Present this as a short table or list, one line per feedback point.\n\n\u26a0\ufe0f CRITICAL RULE: If ALL or almost all points are \u2716\ufe0f Not revised (meaning the Final Draft is essentially the same as the Second Draft), STOP HERE after the table. Do NOT give a final score. Instead add this line in Thai: '\ud83d\udea8 Final Draft \u0e19\u0e35\u0e49\u0e41\u0e17\u0e1a\u0e44\u0e21\u0e48\u0e21\u0e35\u0e01\u0e32\u0e23\u0e41\u0e01\u0e49\u0e44\u0e02\u0e08\u0e32\u0e01 Second Draft \u0e40\u0e25\u0e22! \u0e01\u0e48\u0e2d\u0e19\u0e2a\u0e48\u0e07\u0e04\u0e23\u0e39 \u0e25\u0e2d\u0e07\u0e01\u0e25\u0e31\u0e1a\u0e44\u0e1b\u0e14\u0e39\u0e15\u0e32\u0e23\u0e32\u0e07\u0e14\u0e49\u0e32\u0e19\u0e1a\u0e19\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07 \u0e41\u0e25\u0e49\u0e27\u0e25\u0e2d\u0e07\u0e41\u0e01\u0e49\u0e08\u0e23\u0e34\u0e07 \u0e46 \u0e01\u0e48\u0e2d\u0e19\u0e2a\u0e48\u0e07\u0e04\u0e23\u0e39\u0e19\u0e30' and STOP — do not continue to Step 2 or 3.\n\nSTEP 2 — ONLY IF genuinely revised (at least half the points are ✅ or \ud83d\udd3f): For each ✅/\ud83d\udd3f revision, label it as either \ud83d\udd27 Surface Revision (spelling, punctuation, articles, tense) or \ud83d\udca1 Meaning Revision (added a reason/example, changed the opinion, improved the conclusion, restructured an idea). Praise \ud83d\udca1 Meaning Revisions more.\n\nSTEP 3 — FINAL SCORE: Give the FINAL practice score (out of 25) across TR, CC, LR, GRA, ME. MUST include exactly: '\ud83d\udca1 \u0e2b\u0e21\u0e32\u0e22\u0e40\u0e2b\u0e15\u0e38: \u0e19\u0e35\u0e48\u0e04\u0e37\u0e2d\u0e04\u0e30\u0e41\u0e19\u0e19\u0e0b\u0e49\u0e2d\u0e21\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19 \u0e04\u0e30\u0e41\u0e19\u0e19\u0e08\u0e23\u0e34\u0e07\u0e08\u0e30\u0e21\u0e32\u0e08\u0e32\u0e01\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19\u0e42\u0e14\u0e22\u0e04\u0e38\u0e13\u0e04\u0e23\u0e39\u0e19\u0e30\u0e04\u0e23\u0e31\u0e1a'. Then compare each dimension's new score to its Round 2 score (from the feedback text below). If ANY dimension crossed 3 or crossed 4 for the first time, celebrate it clearly: '\ud83c\udf89 \u0e02\u0e49\u0e32\u0e21\u0e40\u0e01\u0e13\u0e11\u0e4c\u0e2a\u0e33\u0e04\u0e31\u0e0d\u0e41\u0e25\u0e49\u0e27! [dimension] \u0e08\u0e32\u0e01 [old] \u0e40\u0e1b\u0e47\u0e19 [new]'.\n\ud83c\udf1f \u0e08\u0e38\u0e14\u0e41\u0e02\u0e47\u0e07\u0e2a\u0e38\u0e14\u0e17\u0e49\u0e32\u0e22 (Final strengths) linked to the 5 dimensions.\n\ud83d\udee0\ufe0f \u0e08\u0e38\u0e14\u0e17\u0e35\u0e48\u0e22\u0e31\u0e07\u0e04\u0e27\u0e23\u0e1d\u0e36\u0e01\u0e15\u0e48\u0e2d (Areas to keep practicing): quote exact words, hints only, no rewriting.\nFinally, end your reply with EXACTLY this block (fill in the numbers, keep the format so I can copy it into my app):\n---\nSCORE SUMMARY: TR=_ CC=_ LR=_ GRA=_ ME=_\nUPTAKE SUMMARY: total feedback points from Round 2=_ revised=_ (of which Meaning Revisions=_)\n---\nEnd with: '\u0e19\u0e35\u0e48\u0e04\u0e37\u0e2d Final Draft \u0e02\u0e2d\u0e07\u0e19\u0e31\u0e01\u0e40\u0e23\u0e35\u0e22\u0e19 \u0e40\u0e01\u0e48\u0e07\u0e21\u0e32\u0e01! \u0e2d\u0e22\u0e48\u0e32\u0e25\u0e37\u0e21\u0e19\u0e33\u0e04\u0e30\u0e41\u0e19\u0e19\u0e0b\u0e49\u0e2d\u0e21\u0e41\u0e25\u0e30 feedback \u0e19\u0e35\u0e49\u0e44\u0e1b\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e43\u0e19\u0e41\u0e2d\u0e1b \u0e41\u0e25\u0e49\u0e27\u0e19\u0e33\u0e44\u0e1b\u0e25\u0e07\u0e04\u0e30\u0e41\u0e19\u0e19\u0e0b\u0e49\u0e2d\u0e21\u0e02\u0e2d\u0e07\u0e15\u0e31\u0e27\u0e40\u0e2d\u0e07\u0e19\u0e30!'\n\nMY FEEDBACK FROM ROUND 2 (what the AI Coach said about my Second Draft):\n";
+function copyDraft(which,b){
+  var id=which===1?"draft1":(which===2?"draft2":"draft3");
+  var t=document.getElementById(id).value.trim();
+  if(!t){blockMsg("\u270d\ufe0f","\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e07\u0e32\u0e19","\u0e40\u0e02\u0e35\u0e22\u0e19\u0e07\u0e32\u0e19\u0e43\u0e19\u0e0a\u0e48\u0e2d\u0e07\u0e19\u0e35\u0e49\u0e01\u0e48\u0e2d\u0e19 / Write in this draft first.");return}
+  var full;
+  if(which===1){
+    full=COACH_PROMPT_1+t;
+  }else if(which===2){
+    var prev1=document.getElementById("draft1").value.trim();
+    var fb1=document.getElementById("feedback1").value.trim();
+    if(!prev1){blockMsg("\u270d\ufe0f","\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35 First Draft","\u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e23\u0e48\u0e32\u0e07\u0e41\u0e23\u0e01\u0e01\u0e48\u0e2d\u0e19\u0e16\u0e36\u0e07\u0e08\u0e30\u0e40\u0e17\u0e35\u0e22\u0e1a\u0e44\u0e14\u0e49 / Write your First Draft first.");return}
+    if(!fb1){blockMsg("\ud83d\udccb","\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35 Feedback \u0e23\u0e2d\u0e1a\u0e41\u0e23\u0e01","\u0e27\u0e32\u0e07 Feedback \u0e17\u0e35\u0e48\u0e44\u0e14\u0e49\u0e08\u0e32\u0e01 First Draft \u0e01\u0e48\u0e2d\u0e19 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e2b\u0e49 AI \u0e40\u0e0a\u0e47\u0e04\u0e44\u0e14\u0e49\u0e27\u0e48\u0e32\u0e04\u0e38\u0e13\u0e41\u0e01\u0e49\u0e15\u0e32\u0e21\u0e08\u0e23\u0e34\u0e07\u0e2b\u0e23\u0e37\u0e2d\u0e44\u0e21\u0e48 / Paste the feedback you got from your First Draft first.");return}
+    full=COACH_PROMPT_2+fb1+"\n\nMy First Draft (BEFORE):\n"+prev1+"\n\nMy Second Draft (AFTER revising):\n"+t;
+  }else{
+    var prev2=document.getElementById("draft2").value.trim();
+    var fb2=document.getElementById("feedback2").value.trim();
+    if(!prev2){blockMsg("\u270d\ufe0f","\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35 Second Draft","\u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e23\u0e48\u0e32\u0e07\u0e17\u0e35\u0e48 2 \u0e01\u0e48\u0e2d\u0e19\u0e16\u0e36\u0e07\u0e08\u0e30\u0e40\u0e17\u0e35\u0e22\u0e1a\u0e44\u0e14\u0e49 / Write your Second Draft first.");return}
+    if(!fb2){blockMsg("\ud83d\udccb","\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35 Feedback \u0e23\u0e2d\u0e1a\u0e2a\u0e2d\u0e07","\u0e27\u0e32\u0e07 Feedback \u0e17\u0e35\u0e48\u0e44\u0e14\u0e49\u0e08\u0e32\u0e01 Second Draft \u0e01\u0e48\u0e2d\u0e19 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e2b\u0e49 AI \u0e40\u0e0a\u0e47\u0e04\u0e44\u0e14\u0e49\u0e27\u0e48\u0e32\u0e04\u0e38\u0e13\u0e41\u0e01\u0e49\u0e15\u0e32\u0e21\u0e08\u0e23\u0e34\u0e07\u0e2b\u0e23\u0e37\u0e2d\u0e44\u0e21\u0e48 / Paste the feedback you got from your Second Draft first.");return}
+    full=COACH_PROMPT_3+fb2+"\n\nMy Second Draft (BEFORE):\n"+prev2+"\n\nMy Final Draft (latest):\n"+t;
+  }
+  if(navigator.clipboard)navigator.clipboard.writeText(full).then(function(){
+    var o=b.innerHTML;b.classList.add("copied");b.innerHTML="\u2705 Copied! \u0e04\u0e31\u0e14\u0e25\u0e2d\u0e01\u0e41\u0e25\u0e49\u0e27 \u2192 \u0e44\u0e1b\u0e27\u0e32\u0e07\u0e43\u0e19 Claude";
+    setTimeout(function(){b.innerHTML=o;b.classList.remove("copied")},1900);
+  });
+}
+function cwUpd(n){var t=document.getElementById("draft"+n).value.trim();document.getElementById("cw"+n).textContent=t?t.split(/\s+/).length:0}
+function renderEssay(){
+  var parts=[["Topic / ประโยคเปิดประเด็น",boxVals.topic],["View A / มุมมองด้านแรก",boxVals.v1],["View B / มุมมองด้านที่สอง",boxVals.v2],["My Opinion / ทัศนะส่วนตัว",boxVals.op],["Conclusion / ประโยคสรุป",boxVals.close]];
+  var d1=document.getElementById("draft1");
+  var existing=d1.value.trim();
+  var any=false,html="";
+  parts.forEach(function(p){html+='<span class="pt">'+p[0]+'</span>';if(p[1].trim()){html+=esc(p[1].trim());any=true}else{html+='<span class="empty">(empty / ยังว่าง)</span>'}html+="\n"});
+  document.getElementById("essayOut").innerHTML=any?html:'<span class="empty">Go to step Write and fill the boxes. / ไปขั้น Write เติมกล่องก่อน</span>';
+  if(any&&!existing)d1.value=parts.map(function(p){return p[1].trim()}).filter(Boolean).join(" ");
+  cwUpd(1);
+}
+function flash(b,m){var o=b.textContent;b.textContent=m;b.classList.add("done");setTimeout(function(){b.textContent=o;b.classList.remove("done")},1500)}
+
+// populate class dropdown ม.3/1 - ม.3/12
+(function(){var sel=document.getElementById("stuClass");if(sel){var o=document.createElement("option");o.value="";o.textContent="--- เลือกชั้น ---";sel.appendChild(o);
+  for(var i=1;i<=12;i++){var op=document.createElement("option");op.value="\u0e21.3/"+i;op.textContent="\u0e21.3/"+i;sel.appendChild(op)}}})();
+
+// Think Before You Trust — AI Boss Battle logic
+(function(){
+  var chks=document.querySelectorAll(".thinkchk");
+  var aiLinesClean=[
+    "\"เชื่อฉันสิ! ฉันคือ AI ฉันไม่เคยผิด เธอแค่ทำตามที่ฉันบอกก็พอ ไม่ต้องคิดเยอะ~\" 😏",
+    "\"เฮ้! ทำไมเธอเริ่มคิดเอง?! หยุดนะ!\" 😬",
+    "\"ไม่นะ... เธอฉลาดขึ้นเรื่อย ๆ ฉันเริ่มคุมเธอไม่ได้!\" 😱",
+    "\"อาร์ก! เธอชนะ... เธอใช้สมองคิดเอง ฉันยอมแพ้!\" 🤖💥"
+  ];
+  var brainLines=[
+    "\"เดี๋ยวก่อน! ฉันจะคิดเอง 🧠💪\"",
+    "\"AI พูดมาก็ฟัง แต่ฉันตัดสินใจเอง!\"",
+    "\"ฉันเชื่อบางอย่าง ไม่เชื่อบางอย่าง!\"",
+    "\"สมองฉันชนะ! 🏆 ฉันคือเจ้าของงานเขียนนี้!\""
+  ];
+  function upd(){
+    var n=Array.prototype.filter.call(chks,function(c){return c.checked}).length;
+    var box=document.getElementById("thinkbox");
+    var hp=document.getElementById("hpFill"),hpt=document.getElementById("hpText");
+    var aiSp=document.getElementById("aiSpeech"),brSp=document.getElementById("brainSpeech");
+    var st=document.getElementById("thinkStatus");
+    if(hp){hp.style.width=(n/4*100)+"%";}
+    if(hpt){hpt.textContent=Math.round(n/4*100)+"%";}
+    if(aiSp)aiSp.innerHTML=aiLinesClean[n];
+    if(brSp)brSp.innerHTML=brainLines[n];
+    if(!st)return;
+    if(n===3){
+      box.classList.add("won");box.classList.add("winflash");
+      setTimeout(function(){box.classList.remove("winflash")},500);
+      st.className="thinkstatus done";st.innerHTML="🏆 ชนะแล้ว! สมองเธอเอาชนะ AI ตัวร้ายได้ — ตอนนี้แก้งานด้วยความคิดของเธอเองได้เลย! / You beat the AI — now revise with YOUR brain!";
+    }else{
+      box.classList.remove("won");
+      st.className="thinkstatus";
+      st.innerHTML=n>0?("⚡ สู้ต่อ! พลังสมอง "+n+"/3 — ติ๊กให้ครบเพื่อล้ม AI ตัวร้าย!"):"";
+    }
+  }
+  chks.forEach(function(c){c.addEventListener("change",upd)});
+  upd();
+})();
+
+// ===== PRISM teacher scoring: 5 dims -> 9 binary -> Knowledge State =====
+var DIMS=[
+  {code:"TR",color:"#1b6e9b",nm:"Task Response",th:"ตอบโจทย์ครบ สองมุมมอง+ความเห็น"},
+  {code:"CC",color:"#185fa5",nm:"Coherence & Cohesion",th:"การลำดับและตัวเชื่อม"},
+  {code:"LR",color:"#c47a1a",nm:"Lexical Resource",th:"คลังคำศัพท์"},
+  {code:"GRA",color:"#2f9e6b",nm:"Grammatical Range & Accuracy",th:"ความถูกต้องไวยากรณ์"},
+  {code:"ME",color:"#b14b8e",nm:"Mechanical Accuracy",th:"สะกด/วรรคตอน/ตัวพิมพ์"}
+];
+var scores={TR:0,CC:0,LR:0,GRA:0,ME:0};
+
+// ===== helper: read a round's 5 dimension scores from inputs =====
+function getRoundScores(n){
+  function gv(id){var el=document.getElementById(id);var v=el?parseFloat(el.value):NaN;return isNaN(v)?0:Math.max(0,Math.min(5,v));}
+  var s={TR:gv("r"+n+"_TR"),CC:gv("r"+n+"_CC"),LR:gv("r"+n+"_LR"),GRA:gv("r"+n+"_GRA"),ME:gv("r"+n+"_ME")};
+  s.total=s.TR+s.CC+s.LR+s.GRA+s.ME;
+  return s;
+}
+function roundFilled(n){
+  return ["TR","CC","LR","GRA","ME"].every(function(k){var el=document.getElementById("r"+n+"_"+k);return el&&el.value!=="";});
+}
+
+// ===== Text similarity check (Jaccard word overlap) — objective anti copy-paste check =====
+function textSimilarity(a,b){
+  function words(t){return (t||"").toLowerCase().replace(/[^\w\sก-๙]/g," ").split(/\s+/).filter(Boolean);}
+  var wa=words(a),wb=words(b);
+  if(wa.length===0||wb.length===0)return 0;
+  var setA={},setB={};
+  wa.forEach(function(w){setA[w]=true});wb.forEach(function(w){setB[w]=true});
+  var inter=0,union={};
+  Object.keys(setA).forEach(function(w){union[w]=true;if(setB[w])inter++});
+  Object.keys(setB).forEach(function(w){union[w]=true});
+  var unionSize=Object.keys(union).length;
+  return unionSize===0?0:Math.round(inter/unionSize*100);
+}
+function checkSimilarity(round){
+  var prevId=round===1?"draft1":"draft2", curId=round===1?"draft2":"draft3";
+  var box=document.getElementById("simCheck"+round);
+  var prev=document.getElementById(prevId).value.trim(), cur=document.getElementById(curId).value.trim();
+  if(!prev||!cur){box.className="simcheck";box.innerHTML="";return;}
+  var sim=textSimilarity(prev,cur);
+  if(sim>=85){
+    box.className="simcheck warn";
+    box.innerHTML="🚨 <b>ความเหมือนกับร่างก่อนหน้า: "+sim+"%</b> — งานนี้แทบไม่มีการแก้ไขเลย! ครูจะเห็นเปอร์เซ็นต์นี้ด้วยนะคะ ลองกลับไปอ่าน feedback แล้วแก้ไขจริง ๆ ก่อนไปต่อ";
+  }else if(sim>=60){
+    box.className="simcheck warn";
+    box.innerHTML="🟡 <b>ความเหมือนกับร่างก่อนหน้า: "+sim+"%</b> — แก้ไขมาบ้างแล้ว แต่ลองดูว่าครบตาม feedback หรือยัง";
+  }else{
+    box.className="simcheck ok";
+    box.innerHTML="✅ <b>ความเหมือนกับร่างก่อนหน้า: "+sim+"%</b> — เห็นการแก้ไขที่ชัดเจน เยี่ยมมาก!";
+  }
+}
+
+// ===== Writer's Growth Dashboard =====
+function updateDashboard(){
+  var r0=getRoundScores(0), r1=getRoundScores(1), r2=getRoundScores(2);
+  var order=["TR","CC","LR","GRA","ME"];
+  // score table
+  var rows=order.map(function(code){
+    var d=DIMS.find(function(x){return x.code===code});
+    return '<tr><td class="dimname" style="color:'+d.color+'">'+code+'</td><td>'+(r0[code]||"—")+'</td><td>'+(r1[code]||"—")+'</td><td>'+(r2[code]||"—")+'</td>'+
+      '<td><div class="gdbar"><i style="width:'+((r2[code]||0)/5*100)+'%;background:'+d.color+'"></i></div></td></tr>';
+  }).join('');
+  document.getElementById("gdScoreTable").innerHTML=
+    '<tr><th>มิติ</th><th>First</th><th>Second</th><th>Final</th><th>ระดับล่าสุด</th></tr>'+rows+
+    '<tr><td class="dimname">TOTAL</td><td>'+(r0.total||"—")+'</td><td>'+(r1.total||"—")+'</td><td>'+(r2.total||"—")+'</td><td></td></tr>';
+  var gain=r2.total-r0.total;
+  document.getElementById("gdGainScore").textContent=(gain>=0?"+":"")+gain;
+
+  // feedback uptake %
+  function gvNum(id){var el=document.getElementById(id);var v=el?parseFloat(el.value):NaN;return isNaN(v)?0:v;}
+  var t1=gvNum("r1_total"),d1=gvNum("r1_done"),m1=gvNum("r1_meaning");
+  var t2=gvNum("r2_total"),d2=gvNum("r2_done"),m2=gvNum("r2_meaning");
+  var up1=t1>0?Math.round(d1/t1*100):0, up2=t2>0?Math.round(d2/t2*100):0;
+  document.getElementById("gdUptake1").textContent=up1+"%";
+  document.getElementById("gdUptake2").textContent=up2+"%";
+
+  // revision quality
+  var totalRevised=d1+d2, totalMeaning=m1+m2;
+  if(totalRevised>0){
+    var pctMeaning=Math.round(totalMeaning/totalRevised*100);
+    document.getElementById("gdMeaning").innerHTML="จากทั้งหมด <b>"+totalRevised+"</b> จุดที่แก้ไข เป็น <b>Meaning Revision</b> (แก้เชิงความหมาย/เหตุผล) "+totalMeaning+" จุด (<b>"+pctMeaning+"%</b>) — "+(pctMeaning>=50?"เยี่ยมมาก! เธอแก้แบบคิดจริง ไม่ใช่แค่แก้สะกด":"ลองเน้นแก้เชิงเนื้อหา/เหตุผลให้มากขึ้น ไม่ใช่แค่ตัวสะกดหรือไวยากรณ์");
+  }else{
+    document.getElementById("gdMeaning").textContent="ยังไม่มีข้อมูล — กรอกตัวเลขในกล่อง Feedback Uptake ด้านบนก่อน";
+  }
+
+  // cut-point crossing
+  var crossings=[];
+  order.forEach(function(code){
+    [[r0[code],r1[code],"Round 1"],[r1[code],r2[code],"Round 2"]].forEach(function(pair){
+      var before=pair[0],after=pair[1],rlabel=pair[2];
+      if(before>0&&after>0){
+        if(before<3&&after>=3)crossings.push(rlabel+": "+code+" ข้าม 3 แล้ว! ("+before+"→"+after+")");
+        else if(before<4&&after>=4)crossings.push(rlabel+": "+code+" ข้าม 4 แล้ว! ("+before+"→"+after+")");
+      }
+    });
+  });
+  document.getElementById("gdCross").innerHTML=crossings.length?
+    "🎉 "+crossings.join("<br>🎉 "):
+    "ยังไม่มีมิติไหนข้ามเกณฑ์ในรอบนี้ — ฝึกต่อไป มีโอกาสข้ามได้แน่นอน!";
+
+  // stash for submission (silent PRISM computation from Final round scores)
+  if(roundFilled(2)){
+    var s=r2;
+    var q={q1:s.TR>=3?1:0,q2:s.TR>=4?1:0,q3:s.ME>=3?1:0,q4:s.LR>=3?1:0,q5:s.LR>=4?1:0,q6:s.GRA>=3?1:0,q7:s.GRA>=4?1:0,q8:s.CC>=3?1:0,q9:s.CC>=4?1:0};
+    var qstr=[q.q1,q.q2,q.q3,q.q4,q.q5,q.q6,q.q7,q.q8,q.q9].join("");
+    var qArr=[q.q1,q.q2,q.q3,q.q4,q.q5,q.q6,q.q7,q.q8,q.q9];
+    var b5Arr=[s.TR>=3?1:0,s.ME>=3?1:0,s.LR>=3?1:0,s.GRA>=3?1:0,s.CC>=3?1:0];
+    var match=classifyState14(qArr,b5Arr);
+    window.PRISM_RESULT={scores:{TR:s.TR,CC:s.CC,LR:s.LR,GRA:s.GRA,ME:s.ME},q:q,qstring:qstr,total:s.total,
+      knowledgeState:match.groupEN,model:"PRISM-K14-exact",tier:match.ref.tier,stateLabel:match.ref.label,flag:match.flag};
+  }
+}
+
+// ===== PRISM Master Algorithm (ตรงกับ Series_1_14_CbKST_System.xlsx เป๊ะ) =====
+var REFERENCE_14=[
+ {q:[0,0,0,0,0,0,0,0,0],b5:[0,0,0,0,0],label:"∅",          tier:0,group:"เริ่มต้น",       skills:"—"},
+ {q:[1,1,0,0,0,0,0,0,0],b5:[1,0,0,0,0],label:"{a}",         tier:1,group:"เริ่มต้น",       skills:"TR"},
+ {q:[0,0,0,0,0,0,0,0,0],b5:[0,0,1,0,0],label:"{c}",         tier:1,group:"เริ่มต้น",       skills:"LR"},
+ {q:[0,0,1,0,0,0,0,0,0],b5:[0,1,0,0,0],label:"{e}",         tier:1,group:"เริ่มต้น",       skills:"ME"},
+ {q:[1,1,0,0,0,0,0,0,0],b5:[1,0,1,0,0],label:"{a, c}",      tier:2,group:"เริ่มต้น",       skills:"TR+LR"},
+ {q:[1,1,1,0,0,0,0,0,0],b5:[1,1,0,0,0],label:"{a, e}",      tier:2,group:"เริ่มต้น",       skills:"TR+ME"},
+ {q:[0,0,1,0,1,0,0,0,0],b5:[0,1,1,0,0],label:"{c, e}",      tier:2,group:"เริ่มต้น",       skills:"LR+ME"},
+ {q:[0,0,1,0,0,1,0,0,0],b5:[0,1,0,1,0],label:"{d, e}",      tier:2,group:"โครงสร้างพร้อม", skills:"GRA+ME"},
+ {q:[1,1,1,0,1,0,0,0,0],b5:[1,1,1,0,0],label:"{a, c, e}",   tier:3,group:"เริ่มต้น",       skills:"TR+LR+ME"},
+ {q:[1,1,1,0,0,1,0,0,0],b5:[1,1,0,1,0],label:"{a, d, e}",   tier:3,group:"โครงสร้างพร้อม", skills:"TR+GRA+ME"},
+ {q:[0,0,1,1,1,1,1,0,0],b5:[0,1,1,1,0],label:"{c, d, e}",   tier:3,group:"พัฒนาภาษา",     skills:"LR+GRA+ME"},
+ {q:[1,1,1,1,1,1,1,0,0],b5:[1,1,1,1,0],label:"{a, c, d, e}",tier:4,group:"พัฒนาภาษา",     skills:"TR+LR+GRA+ME"},
+ {q:[0,0,1,1,1,1,1,1,1],b5:[0,1,1,1,1],label:"{b, c, d, e}",tier:4,group:"พัฒนาภาษา",     skills:"CC+LR+GRA+ME"},
+ {q:[1,1,1,1,1,1,1,1,1],b5:[1,1,1,1,1],label:"{a, b, c, d, e}",tier:5,group:"เชี่ยวชาญ",  skills:"ครบ 5 ทักษะ"}
+];
+var GROUP_EN={"เริ่มต้น":"Beginner","โครงสร้างพร้อม":"Structure OK","พัฒนาภาษา":"Language Dev","เชี่ยวชาญ":"Mastery"};
+var GROUP_COLOR={"Beginner":"#2f9e6b","Structure OK":"#c47a1a","Language Dev":"#1b6e9b","Mastery":"#7c5cc4"};
+var GROUP_DESC={"Beginner":"ระยะเริ่มต้น เน้นพื้นฐาน / Beginner — build basics",
+  "Structure OK":"โครงสร้าง+กลไกเริ่มมั่นคง / Structure & mechanics forming",
+  "Language Dev":"พัฒนาภาษาได้ดี (LR+GRA+ME) / Language developed",
+  "Mastery":"เชี่ยวชาญครบทุกมิติ / Mastered all skills"};
+
+function classifyState14(qArr,b5Arr){
+  // หาสถานะใกล้ที่สุดจาก 14 ideal patterns (weight q*1000 + skill*100 — สูตรเดียวกับ Excel Master File)
+  var best=null,bestDist=Infinity;
+  REFERENCE_14.forEach(function(ref){
+    var dist=0;
+    for(var k=0;k<9;k++)dist+=Math.abs(qArr[k]-ref.q[k]);
+    dist*=1000;
+    var d2=0;
+    for(var k=0;k<5;k++)d2+=Math.abs(b5Arr[k]-ref.b5[k]);
+    dist+=d2*100;
+    if(dist<bestDist){bestDist=dist;best=ref;}
+  });
+  // CE / LG flag เทียบกับ ideal pattern ที่จับคู่ได้ (สูตรเดียวกับ Excel)
+  var missing=0,excess=0;
+  for(var k=0;k<9;k++){
+    if(best.q[k]===1&&qArr[k]===0)missing++;
+    if(best.q[k]===0&&qArr[k]===1)excess++;
+  }
+  var flag="";
+  if((missing+excess)>=2){
+    if(excess>missing)flag="LG";
+    else if(missing>excess)flag="CE";
+    else flag="CE/LG";
+  }
+  var groupEN=GROUP_EN[best.group]||best.group;
+  return {ref:best,groupEN:groupEN,color:GROUP_COLOR[groupEN],desc:GROUP_DESC[groupEN],flag:flag,missing:missing,excess:excess};
+}
+
+var DIM_FULL={
+  TR:{nm:"Task Response",th:"ตอบโจทย์: สองมุมมอง + ความเห็น",color:"#1b6e9b"},
+  CC:{nm:"Coherence & Cohesion",th:"การลำดับและตัวเชื่อม",color:"#185fa5"},
+  LR:{nm:"Lexical Resource",th:"คลังคำศัพท์",color:"#c47a1a"},
+  GRA:{nm:"Grammar Range & Accuracy",th:"ความถูกต้องไวยากรณ์",color:"#2f9e6b"},
+  ME:{nm:"Mechanics",th:"สะกด/วรรคตอน/ตัวพิมพ์",color:"#b14b8e"}
+};
+
+// practical improvement actions per dimension (drawn on by the plan)
+var DIM_PLAN={
+  TR:{focus:"ตอบโจทย์ให้ครบ (สองมุมมอง + ความเห็นของตัวเอง)",
+      how:"อ่านงานตัวเองแล้วถามว่า ‘มีมุมมองโลก + มุมมองเฉพาะอะแลสกา + ความเห็นฉันครบไหม’ ถ้าขาดส่วนใด ให้กลับไปเติมจากกล่องในขั้น Write"},
+  CC:{focus:"การลำดับและคำเชื่อม (On the one hand / However / In conclusion)",
+      how:"ไฮไลต์คำเชื่อมในงานตัวเอง ถ้าแต่ละส่วนยังไม่มีคำเชื่อมเปิด ให้เพิ่มจากชุดคำเชื่อมในขั้น Write แล้วอ่านออกเสียงดูว่าลื่นไหม"},
+  LR:{focus:"คลังคำศัพท์ (เลือกคำให้ตรงและหลากหลาย)",
+      how:"หาคำซ้ำในงาน เช่น big/problem แล้วลองแทนด้วยคำที่เรียนจากบทอ่าน เช่น danger, crisis, warning, collapse, preview"},
+  GRA:{focus:"ความถูกต้องไวยากรณ์ (ประธาน-กริยา, รูปกาล)",
+      how:"อ่านทีละประโยค ตรวจ ‘ใคร + ทำอะไร’ ให้ครบ และดูว่า verb เติม s/ed ถูกไหม โดยเฉพาะ is/are และ make/makes"},
+  ME:{focus:"กลไกการเขียน (ตัวพิมพ์ใหญ่ จุด เครื่องหมาย)",
+      how:"ตรวจว่าทุกประโยคขึ้นต้นด้วยตัวพิมพ์ใหญ่และจบด้วยจุด . ชื่อเฉพาะเช่น Alaska ต้องขึ้นต้นตัวใหญ่เสมอ"}
+};
+
+
+// ===== Log Robot Chat: self-check + reflect =====
+var LOG_BOT_STEPS=[
+ {type:"check",id:"sc0",q:"ข้อ 1: ฉันเขียนประโยคเปิดประเด็นบอกสถานการณ์ 2 มุมมองแล้ว (Topic Sentence) ใช่ไหมคะ?"},
+ {type:"check",id:"sc1",q:"ข้อ 2: ฉันนำเสนอ View 1 พร้อมยกตัวอย่างเหตุผลแล้ว ใช่ไหมคะ?"},
+ {type:"check",id:"sc2",q:"ข้อ 3: ฉันนำเสนอ View 2 (คิดต่าง) พร้อมยกตัวอย่างเหตุผลแล้ว ใช่ไหมคะ?"},
+ {type:"check",id:"sc3",q:"ข้อ 4: ฉันแสดงทัศนะส่วนตัว (My Opinion) และเลือกฝั่งอย่างชัดเจนแล้ว ใช่ไหมคะ?"},
+ {type:"check",id:"sc4",q:"ข้อ 5: ฉันเขียนประโยคสรุปทิ้งท้าย (Conclusion) โดยไม่แถมประเด็นใหม่แล้ว ใช่ไหมคะ?"},
+ {type:"text",id:"refl1",q:"เยี่ยมมาก! ทีนี้ลองบอกหน่อยว่า อะไรคือสิ่งที่เธอทำได้ดีที่สุดในงานเขียนชิ้นนี้?"},
+ {type:"text",id:"refl2",q:"สุดท้ายแล้ว มีอะไรที่เธออยากพัฒนาต่อในงานเขียนครั้งหน้าไหม?"}
+];
+var logBotIdx=0;
+function logBotAdd(who,text){
+  var log=document.getElementById("logBotLog");
+  var div=document.createElement("div");
+  div.className="botmsg"+(who==="user"?" user":"");
+  div.innerHTML='<span class="bavatar">'+(who==="user"?"🙂":"🤖")+'</span><span class="bbubble">'+text+'</span>';
+  log.appendChild(div);
+  log.scrollTop=log.scrollHeight;
+}
+function logBotShowStep(){
+  var area=document.getElementById("logBotInputArea");
+  if(logBotIdx>=LOG_BOT_STEPS.length){
+    var notDone=Array.prototype.filter.call(document.querySelectorAll(".selfchk"),function(c){return !c.checked}).length;
+    area.innerHTML="";
+    if(notDone===0){
+      logBotAdd("bot","ขอบคุณที่ตอบตามจริงนะคะ! ครบทุกองค์ประกอบแล้ว 🎉 เลื่อนลงไปดูรายงานการวินิจฉัยของเธอได้เลย");
+    }else{
+      logBotAdd("bot","ขอบคุณที่ตอบตามจริงนะคะ 😊 มี "+notDone+" ข้อที่ยังไม่ได้ทำ — ส่งงานได้เลยตามปกติ แต่ถ้าอยากกลับไปเติมส่วนที่ขาดในงานเขียนก่อน ก็ทำได้นะคะ (แล้วกดปุ่ม \"เริ่มคุยใหม่\" ด้านบนเพื่ออัปเดตคำตอบ)");
+    }
+    return;
+  }
+  var step=LOG_BOT_STEPS[logBotIdx];
+  logBotAdd("bot",step.q);
+  if(step.type==="check"){
+    area.innerHTML='<div class="botchoices"><button class="botchoicebtn yes" onclick="logBotAnswerCheck(true)">✅ ใช่ ทำแล้ว</button><button class="botchoicebtn no" onclick="logBotAnswerCheck(false)">❌ ยังไม่ได้ทำ</button></div>';
+  }else{
+    area.innerHTML='<div class="bottextrow"><textarea id="logBotTextInput" placeholder="พิมพ์คำตอบที่นี่..."></textarea><button class="botsendbtn" onclick="logBotAnswerText()">ส่ง ➤</button></div>';
+  }
+}
+function logBotRestart(){
+  document.getElementById("logBotLog").innerHTML="";
+  logBotIdx=0;
+  logBotAdd("bot","เริ่มใหม่นะคะ 😊 ลองตอบอีกครั้งได้เลย");
+  setTimeout(logBotShowStep,400);
+}
+function logBotAnswerCheck(yes){
+  var step=LOG_BOT_STEPS[logBotIdx];
+  var el=document.getElementById(step.id);
+  el.checked=yes;
+  el.dataset.answered="1";
+  logBotAdd("user",yes?"✅ ใช่ ทำแล้ว":"❌ ยังไม่ได้ทำ");
+  logBotIdx++;
+  setTimeout(logBotShowStep,400);
+}
+function logBotAnswerText(){
+  var step=LOG_BOT_STEPS[logBotIdx];
+  var val=document.getElementById("logBotTextInput").value.trim();
+  if(!val)return;
+  document.getElementById(step.id).value=val;
+  logBotAdd("user",val);
+  logBotIdx++;
+  setTimeout(logBotShowStep,400);
+}
+logBotAdd("bot","สวัสดีค่ะ! ก่อนส่งงาน เรามาตรวจสอบตัวเองและสะท้อนคิดกันสักนิดนะคะ 😊");
+setTimeout(logBotShowStep,500);
+
+function renderDiagnosticReport(){
+  if(!window.PRISM_RESULT){
+    document.getElementById("stateBox").innerHTML='<div class="stt">ยังไม่มีข้อมูล</div><div class="sts">กรุณากรอกคะแนน Final Draft ให้ครบ 5 มิติในกิจกรรม ⑧ ก่อนนะคะ</div>';
+    return;
+  }
+  var pr=window.PRISM_RESULT, s=pr.scores, order=["TR","CC","LR","GRA","ME"];
+  document.getElementById("stateBox").style.background=GROUP_COLOR[pr.knowledgeState]||"#999";
+  document.getElementById("stateBox").innerHTML='<div class="stt">Knowledge State (PRISM · K=14 Algorithm)</div><div class="stn">'+pr.knowledgeState+'</div><div class="sts">'+(GROUP_DESC[pr.knowledgeState]||"")+'</div><div class="sttotal">คะแนนซ้อมรวม: '+pr.total+' / 25 · q1–q9: '+pr.qstring+'</div><div class="sttotal">สถานะที่ใกล้ที่สุด: '+pr.stateLabel+' (Tier '+pr.tier+')'+(pr.flag?' · สัญญาณ: <b>'+pr.flag+'</b>':'')+'</div>';
+
+  document.getElementById("qstring").innerHTML=pr.qstring;
+  var QINFO=[["q1","TR≥3","โครงสร้างครบ"],["q2","TR≥4","จุดยืนชัด"],["q3","ME≥3","กลไกพื้นฐาน"],
+    ["q4","LR≥3","คำพื้นฐาน"],["q5","LR≥4","คำวิชาการ"],["q6","GRA≥3","ไวยากรณ์พื้นฐาน"],
+    ["q7","GRA≥4","ประโยคซับซ้อน"],["q8","CC≥3","เชื่อมพื้นฐาน"],["q9","CC≥4","เชื่อมลื่นไหล"]];
+  document.getElementById("qgrid").innerHTML=QINFO.map(function(qi,idx){var v=+pr.qstring[idx];
+    return '<div class="qcell '+(v?"pass":"fail")+'"><span class="qn">'+qi[0]+'</span><span class="qd">'+qi[1]+'</span><span class="qv">'+(v?"✓ 1":"✗ 0")+'</span><span class="qd">'+qi[2]+'</span></div>'}).join('');
+
+  document.getElementById("dash").innerHTML=order.map(function(code){
+    var v=s[code],pct=v/5*100,d=DIM_FULL[code];
+    return '<div class="dashrow"><span class="dashcode" style="background:'+d.color+'">'+code+'</span><div class="dashbar"><div class="dashfill" style="width:'+pct+'%;background:'+d.color+'"></div></div><span class="dashval">'+v+'/5</span></div>';
+  }).join('');
+
+  var flagEl=document.getElementById("flagBox");
+  var flagClass,flagTtl,flagBody;
+  var min=Math.min(s.TR,s.CC,s.LR,s.GRA,s.ME);
+  var low=order.filter(function(c){return s[c]===min});
+  if(pr.flag==="CE"){
+    flagClass="warn";flagTtl="🟡 สัญญาณ: Careless Error (พลาดเพราะเร่งรีบ)";
+    flagBody="งานของคุณทำข้อที่ยากกว่าได้ แต่พลาดข้อที่ง่ายกว่าในมิติเดียวกัน — แสดงว่า <b>มีความสามารถจริง</b> แต่พลาดเพราะรีบหรือประมาท";
+  }else if(pr.flag==="LG"){
+    flagClass="warn";flagTtl="🟡 สัญญาณ: Lucky Guess (อาจเดา/ใช้เทมเพลต)";
+    flagBody="งานของคุณผ่านข้อที่ยากกว่า ทั้งที่พื้นฐานบางจุดยังไม่แน่น — ลองอธิบายเหตุผลที่เลือกใช้คำ/โครงสร้างนั้น";
+  }else if(pr.flag==="CE/LG"){
+    flagClass="warn";flagTtl="🟡 สัญญาณ: รูปแบบไม่สอดคล้อง (CE + LG)";
+    flagBody="งานมีทั้งจุดที่พลาดง่ายเกินคาด และจุดที่ทำยากได้เกินคาด — ควรตรวจทานละเอียดขึ้น";
+  }else if(min>=4){
+    flagClass="ok";flagTtl="🟢 สัญญาณ: แข็งแรงทุกมิติ";flagBody="ทุกมิติอยู่ในเกณฑ์ดี (≥4) เยี่ยมมาก!";
+  }else{
+    flagClass=min>=3?"warn":"alert";flagTtl=(min>=3?"🟡":"🔴")+" สัญญาณ: มิติที่ควรพัฒนา";
+    flagBody="มิติที่ควรดูแลเป็นพิเศษ: <b>"+low.join(", ")+"</b> (ต่ำสุด = "+min+"/5)";
+  }
+  flagEl.className="flagbox "+flagClass;
+  flagEl.innerHTML='<div class="flagttl">'+flagTtl+'</div>'+flagBody;
+
+  var aiRec=(document.getElementById("aiRecord")||{}).value.trim();
+  var ranked=order.slice().sort(function(a,b){return s[a]-s[b]});
+  var top3=ranked.slice(0,3);
+  var plan=top3.map(function(code,i){
+    var d=DIM_FULL[code],p=DIM_PLAN[code];
+    return '<div class="planstep"><span class="pstepnum">STEP '+(i+1)+'</span>'+
+      '<div class="pstepttl">พัฒนา '+code+' — '+d.nm+' (ตอนนี้ '+s[code]+'/5)</div>'+
+      '<div class="pstepbody"><b>เป้าหมาย:</b> '+p.focus+'</div>'+
+      '<div class="pstephow"><b>วิธีฝึกแบบลงมือทำ:</b> '+p.how+'</div></div>';
+  }).join('');
+  var refHtml;
+  if(aiRec){
+    refHtml='<div class="planref">📌 <b>อิงจาก Feedback ของ AI Coach ที่คุณบันทึกไว้:</b><br>"'+esc(aiRec.slice(0,300))+(aiRec.length>300?'…':'')+'"</div>';
+  }else{
+    refHtml='<div class="planref">📌 เคล็ดลับ: กลับไปวาง Feedback จาก AI Coach ในกิจกรรม ⑧ เพื่อให้แผนนี้แม่นยำขึ้น</div>';
+  }
+  document.getElementById("planBox").innerHTML=plan+refHtml;
+}
+
+
+function submitToGoogleForm(){
+  updateDashboard(); // คำนวณ PRISM_RESULT ล่าสุดจากคะแนนรอบ Final ก่อนส่ง
+
+  var r0=getRoundScores(0), r1=getRoundScores(1), r2=getRoundScores(2);
+  function gvNum(id){var el=document.getElementById(id);var v=el?parseFloat(el.value):NaN;return isNaN(v)?0:v;}
+  var up1_total=gvNum("r1_total"),up1_done=gvNum("r1_done"),up1_meaning=gvNum("r1_meaning");
+  var up2_total=gvNum("r2_total"),up2_done=gvNum("r2_done"),up2_meaning=gvNum("r2_meaning");
+  var up1_pct=up1_total>0?Math.round(up1_done/up1_total*100):0;
+  var up2_pct=up2_total>0?Math.round(up2_done/up2_total*100):0;
+  var sim1=textSimilarity(document.getElementById("draft1").value,document.getElementById("draft2").value);
+  var sim2=textSimilarity(document.getElementById("draft2").value,document.getElementById("draft3").value);
+
+  // gather every input
+  var data={
+    student:{
+      name:(document.getElementById("stuName")||{}).value||"",
+      "class":(document.getElementById("stuClass")||{}).value||"",
+      no:(document.getElementById("stuNo")||{}).value||"",
+      email:(document.getElementById("stuEmail")||{}).value||""
+    },
+    drafts:{
+      first:(document.getElementById("draft1")||{}).value||"",
+      second:(document.getElementById("draft2")||{}).value||"",
+      "final":(document.getElementById("draft3")||{}).value||""
+    },
+    aiFeedbackRecord:(document.getElementById("aiRecord")||{}).value||"",
+    feedbackRounds:{
+      round1:(document.getElementById("feedback1")||{}).value||"",
+      round2:(document.getElementById("feedback2")||{}).value||""
+    },
+    thinkBeforeTrust:{
+      checks:Array.prototype.map.call(document.querySelectorAll(".thinkchk"),function(c){return c.checked?1:0}),
+      critique:(document.getElementById("aiCritique")||{}).value||""
+    },
+    growth:{
+      scoresFirst:r0, scoresSecond:r1, scoresFinal:r2, gain:(r2.total-r0.total),
+      uptakeRound1Pct:up1_pct, uptakeRound2Pct:up2_pct,
+      meaningRound1:up1_meaning, meaningRound2:up2_meaning,
+      similarityDraft1to2:sim1, similarityDraft2to3:sim2
+    },
+    teacher:window.PRISM_RESULT?{
+      scores:window.PRISM_RESULT.scores,
+      q1_q9:window.PRISM_RESULT.qstring,
+      knowledgeState:window.PRISM_RESULT.knowledgeState,
+      total:window.PRISM_RESULT.total
+    }:"(ยังไม่มีคะแนนรอบ Final ครบ / Final round scores not complete yet)",
+    interview:{
+      partnerName:(document.getElementById("partnerName")||{}).value||"",
+      recorded:(document.getElementById("recordedConfirm")||{}).checked?1:0,
+      summary:(document.getElementById("interviewSummary")||{}).value||"",
+      collaboration:Array.prototype.map.call(document.querySelectorAll(".collabchk"),function(c){return c.checked?1:0})
+    },
+    selfCheck:Array.prototype.map.call(document.querySelectorAll(".selfchk"),function(c){return c.checked?1:0}),
+    reflect:{
+      didWell:(document.getElementById("refl1")||{}).value||"",
+      toImprove:(document.getElementById("refl2")||{}).value||""
+    }
+  };
+
+  // ----- ตรวจว่านักเรียนทำครบทุกช่องตามลำดับก่อนส่ง -----
+  var note=document.getElementById("submitNote");
+  function stop(msg){note.className="submitnote";note.innerHTML="⚠️ "+msg;}
+  if(!data.student.name){stop("กรุณากรอกชื่อ-นามสกุล / Please fill your name.");return;}
+  if(!data.student["class"]){stop("กรุณาเลือกชั้น / Please choose your class.");return;}
+  if(!data.student.no){stop("กรุณากรอกเลขที่ / Please fill your number.");return;}
+  if(!data.student.email||data.student.email.indexOf("@")<0){stop("กรุณากรอกอีเมลโรงเรียนให้ถูกต้อง / Please fill a valid school email.");return;}
+  if(!data.drafts.first.trim()){stop("ยังไม่มีร่างแรก กลับไปขั้น Write ก่อน / First Draft is empty.");return;}
+  if(!roundFilled(0)){stop("กรุณากรอกคะแนนที่ AI ให้ First Draft ให้ครบ 5 มิติก่อน / Please fill in the First Draft scores (5 dimensions).");return;}
+  if(!data.drafts.second.trim()){stop("กรุณาเขียน Second Draft (แก้ครั้งที่ 1) / Please write your Second Draft.");return;}
+  if(!data.feedbackRounds.round1.trim()){stop("กรุณาวาง Feedback ที่ได้จาก First Draft ก่อน (ในช่องใต้ First Draft) / Please paste the feedback you got from your First Draft.");return;}
+  if(!roundFilled(1)){stop("กรุณากรอกคะแนนที่ AI ให้ Second Draft และ Feedback Uptake รอบ 1 ให้ครบ / Please fill in the Second Draft scores and Round 1 uptake.");return;}
+  if(!data.drafts["final"].trim()){stop("กรุณาเขียน Final Draft (ฉบับสมบูรณ์) / Please write your Final Draft.");return;}
+  if(!data.feedbackRounds.round2.trim()){stop("กรุณาวาง Feedback ที่ได้จาก Second Draft ก่อน (ในช่องใต้ Second Draft) / Please paste the feedback you got from your Second Draft.");return;}
+  if(!data.aiFeedbackRecord.trim()){stop("กรุณาวาง Feedback จาก AI รอบ Final Draft / Please paste the AI feedback (Final round).");return;}
+  if(!roundFilled(2)){stop("กรุณากรอกคะแนนที่ AI ให้ Final Draft และ Feedback Uptake รอบ 2 ให้ครบ / Please fill in the Final Draft scores and Round 2 uptake.");return;}
+  if(data.thinkBeforeTrust.checks.filter(function(x){return x}).length<3){stop("ก่อนส่งงาน: กรุณาอ่าน feedback แล้วติ๊ก \"หยุดคิดสักนิด\" ให้ครบ 3 ข้อ / Tick all 3 'Think Before You Trust' boxes.");return;}
+  var selfAnswered=Array.prototype.every.call(document.querySelectorAll(".selfchk"),function(c){return c.dataset.answered==="1"});
+  if(!selfAnswered){stop("กรุณาตอบคำถามตรวจสอบตนเองกับน้องระบบให้ครบ 5 ข้อก่อน (ตอบใช่หรือไม่ใช่ก็ได้ ตามความจริง) / Please answer all 5 self-check questions honestly (yes or no).");return;}
+  if(!data.reflect.didWell.trim()){stop("กรุณาเขียนสิ่งที่ทำได้ดี / Please fill 'one thing I did well'.");return;}
+  if(!data.reflect.toImprove.trim()){stop("กรุณาเขียนสิ่งที่อยากพัฒนา / Please fill 'one thing to improve'.");return;}
+
+  // ===== ส่งเข้า Google Form (เชื่อม entry ID จริงแล้ว) =====
+  var FORM_ACTION="https://docs.google.com/forms/d/e/1FAIpQLSe5SH2fF8sZddjGC3NtyE8-9QRgLbXITjYviH984Yuq1Ah9eA/formResponse";
+  var entries=[];
+  function add(entry,val){ if(val===undefined||val===null)val=""; entries.push(["entry."+entry, val]); }
+
+  add("1991547631", data.student.name);                 // ชื่อ-สกุล
+  add("379921286",  data.student["class"]);             // ชั้น
+  add("784259365",  data.student.no);                   // เลขที่
+  add("1412767816", data.student.email);                // อีเมล
+  add("708073899",  data.drafts.first);                 // First Draft
+  add("236579957",  data.drafts.second);                // Second Draft
+  add("1709898355", data.drafts["final"]);              // Final Draft
+  add("165635541",  data.aiFeedbackRecord);             // AI feedback (Final round)
+  // ----- Feedback ดิบราย Round — รอครูเพิ่มคำถามใหม่ในฟอร์ม แล้วส่ง entry ID มาแทนบรรทัดด้านล่าง -----
+  // add("XXXXXXXXX", data.feedbackRounds.round1);       // Feedback ที่ได้จาก First Draft (Round 1)
+  // add("XXXXXXXXX", data.feedbackRounds.round2);       // Feedback ที่ได้จาก Second Draft (Round 2)
+  add("252337917",  data.thinkBeforeTrust.checks.filter(function(x){return x}).length+"/3"); // Think-check (กี่ด่าน)
+  add("1810051139", data.thinkBeforeTrust.critique);    // critique (แย้ง AI)
+  // ----- คะแนน Final Draft (ใช้ entry เดิมของ Practice Score 5 มิติ) -----
+  add("343762918",  data.growth.scoresFinal.TR);        // Final TR
+  add("1701694923", data.growth.scoresFinal.CC);        // Final CC
+  add("685729685",  data.growth.scoresFinal.LR);        // Final LR
+  add("1483836441", data.growth.scoresFinal.GRA);       // Final GRA
+  add("416089887",  data.growth.scoresFinal.ME);        // Final ME
+  add("1439688892", data.growth.scoresFinal.total);     // Final Total /25
+  // ----- Feedback Uptake Framework (ข้อมูลใหม่) — รอครูเพิ่มคำถามใหม่ในฟอร์ม แล้วส่ง entry ID มาแทนบรรทัดด้านล่าง -----
+  // add("XXXXXXXXX", data.growth.scoresFirst.total);    // First Draft total score
+  // add("XXXXXXXXX", data.growth.scoresSecond.total);   // Second Draft total score
+  // add("XXXXXXXXX", data.growth.gain);                 // Gain score (Final - First)
+  // add("XXXXXXXXX", data.growth.uptakeRound1Pct);      // Feedback Uptake % Round 1
+  // add("XXXXXXXXX", data.growth.uptakeRound2Pct);      // Feedback Uptake % Round 2
+  // add("XXXXXXXXX", data.growth.meaningRound1);        // Meaning Revision count Round 1
+  // add("XXXXXXXXX", data.growth.meaningRound2);        // Meaning Revision count Round 2
+  // add("XXXXXXXXX", data.growth.similarityDraft1to2);  // % ความเหมือน Draft1→2 (objective check)
+  // add("XXXXXXXXX", data.growth.similarityDraft2to3);  // % ความเหมือน Draft2→3 (objective check)
+  // ----- PRISM (คำนวณจากคะแนน Final Draft) -----
+  var qstr = window.PRISM_RESULT? window.PRISM_RESULT.qstring : "";
+  var kstate = window.PRISM_RESULT? window.PRISM_RESULT.knowledgeState : "";
+  add("723214849",  qstr);                              // q1-q9
+  add("1813950231", kstate);                            // Knowledge State
+  // ----- Self-check (checkboxes: ส่งเฉพาะข้อที่ติ๊ก ด้วย entry เดียวกันหลายค่า) -----
+  var selfLabels=["1. Topic Sentence","2. View 1","3. View 2","4. My Opinion","5. Conclusion"];
+  data.selfCheck.forEach(function(v,i){ if(v) add("962348818", selfLabels[i]); });
+  add("705109668",  data.reflect.didWell);              // reflection ทำได้ดี
+  add("699463643",  data.reflect.toImprove);            // reflection อยากพัฒนา
+  // ----- Peer Interview (ข้อมูลใหม่) — รอครูเพิ่มคำถามใหม่ในฟอร์ม แล้วส่ง entry ID มาแทนบรรทัดด้านล่าง -----
+  // add("XXXXXXXXX", data.interview.partnerName);       // ชื่อคู่สัมภาษณ์
+  // add("XXXXXXXXX", data.interview.recorded);          // ยืนยันบันทึกเสียงแล้ว (1/0)
+  // add("XXXXXXXXX", data.interview.summary);           // สรุปสิ่งที่ได้ยินจากเพื่อน
+  // add("XXXXXXXXX", data.interview.collaboration.filter(function(x){return x}).length+"/3"); // Collaboration checklist
+
+  console.log("=== PRISM SUBMISSION ===");
+  console.log(JSON.stringify(data,null,2));
+
+  // ===== ส่งแบบมืออาชีพ: POST ผ่าน hidden iframe ไม่เปิดแท็บใหม่ ไม่ต้องกด Submit ซ้ำ =====
+  note.className="submitnote";
+  note.innerHTML="⏳ กำลังส่งงาน... / Sending your work...";
+  var btn=document.querySelector(".submitbtn");
+  if(btn){btn.disabled=true;btn.style.opacity="0.6";btn.style.cursor="default";}
+
+  var iframe=document.getElementById("hiddenSubmitFrame");
+  if(!iframe){
+    iframe=document.createElement("iframe");
+    iframe.name="hiddenSubmitFrame";
+    iframe.id="hiddenSubmitFrame";
+    iframe.style.display="none";
+    document.body.appendChild(iframe);
+  }
+  var frm=document.createElement("form");
+  frm.action=FORM_ACTION;
+  frm.method="POST";
+  frm.target="hiddenSubmitFrame";
+  entries.forEach(function(pair){
+    var inp=document.createElement("input");
+    inp.type="hidden";inp.name=pair[0];inp.value=pair[1];
+    frm.appendChild(inp);
+  });
+  document.body.appendChild(frm);
+
+  frm.submit();
+  setTimeout(function(){
+    note.className="submitnote ok";
+    note.innerHTML="✅ ส่งงานเรียบร้อยแล้ว! ข้อมูลของคุณถูกบันทึกเข้าระบบ PRISM แล้ว 🎉 / Your work has been submitted successfully.";
+    if(btn){btn.disabled=true;btn.innerHTML="✅ ส่งงานแล้ว / Submitted";}
+    if(frm.parentNode)document.body.removeChild(frm);
+  }, 1200); // เผื่อเวลาให้คำขอ POST ไปถึง Google ก่อนแจ้งผลสำเร็จ
+}
+
+// ===== recall stance from Part 1 (localStorage) =====
+(function(){
+  var v="";
+  try{ v=localStorage.getItem("dwt3_stance")||""; }catch(e){}
+  if(v){
+    boxVals.op=v;
+    var ta=document.querySelector('[data-key="op"]');
+    if(ta) ta.value=v;
+    var box=document.getElementById("stanceRecallBox");
+    if(box) box.style.display="block";
+  }else{
+    var mbox=document.getElementById("stanceMissingBox");
+    if(mbox) mbox.style.display="block";
+  }
+})();
+
+updateDashboard(); // แสดงตารางแดชบอร์ดเปล่าตอนโหลดหน้าครั้งแรก
+
+</script>
+</body>
+</html>
